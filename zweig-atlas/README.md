@@ -1,16 +1,16 @@
-# 昨日世界的地图｜茨威格欧洲流亡图志
+# 昨日世界的地图｜茨威格旅行与流亡图志
 
 一个以《昨日的世界》为阅读入口，把茨威格的四段欧洲居住经历与大学求学、远途旅行、会友讲学和流亡返欧并置的数字人文课程原型。
 
 ## 打开作品
 
-建议先在 PowerShell 进入本目录并运行 `python serve.py`，然后打开 `http://127.0.0.1:8765/`。该预览脚本会以浏览器需要的 MIME 类型提供 JavaScript 模块。字体从 Google Fonts 加载，程序化 3D 场景从 jsDelivr 加载 Three.js 0.169.0；断网时，城市插画、文字和地图仍可浏览，3D 面板显示备用提示。地图不依赖外部地图 API。
+建议先在 PowerShell 进入本目录并运行 `python serve.py`，然后打开 `http://127.0.0.1:8765/`。该预览脚本会以浏览器需要的 MIME 类型提供 JavaScript 模块。照片、音频、地图、Three.js 0.169.0 和 OrbitControls 均随站点提供，使用本机字体。通过本地服务器可断网演示，外部档案链接需要联网。WebGL 2 不可用时请使用四城照片。
 
 ## 研究边界
 
 - 城市列表记录的是人生阶段与居住路线的**初步编辑性编排**，不是完整旅行史。
 - 城市位置在地图上作示意表达，不是精确路线或街道级导航。
-- 四幅建筑图景为本项目原创矢量氛围插画，不是历史照片、档案图像或住所复原图。
+- 四城采用年代不同的实景图，另有两幅作家史料照片。地点照片不能证明作家在该建筑居住过。
 - 城市叙述是对生平资料与《昨日的世界》的概括；本版未引用长段原文。事件日期、迁居月份和住所详情仍须逐项对照可靠传记与档案。
 - 旅行与时代区共含 27 条精选节点：年表中的求学、旅行、相遇、广播、战事与迁居事件。动态线条分别代表年表记载的旅程、人物相遇、冲突背景或短波广播；没有信件证据的线路不会标作真实通信线路。
 - 1928 年的俄国行程来自 SZD 年表的托尔斯泰诞辰百年纪念条目。该条目没有提供与高尔基会面的地点和日期，因此本版将这一线索列为待核。
@@ -23,7 +23,7 @@
 
 - `index.html`：完整叙事页面及来源入口。
 - `styles.css`：排版、响应式布局与地图视觉风格。
-- `app.js`：城市点选、路线标记与插画切换。
+- `app.js`：城市点选、路线标记、照片切换、时间层播放和声景控制。
 - `scene3d.js`：Three.js 程序化城市场景、轨道控制与缓慢环视。
 - `serve.py`：本地预览服务器（为 `.js` 模块设定浏览器可识别的 MIME 类型）。
 - `data/places.json`：城市节点的结构化研究草表，含坐标精度、日期状态与核验备注。
@@ -55,3 +55,18 @@
 ## 许可
 
 本项目页面、结构化编辑草表和原创城市 SVG 插画按 CC BY 4.0 发布。旅行事件为对 Oliver Matuschek / Literaturarchiv Salzburg 的 SZDBIO 生平年表的归纳与转述，依 CC BY 4.0 保留署名与来源；世界底图取自 Natural Earth 公有领域数据。外部机构页面和档案材料分别遵从其来源许可。复用者需保留来源署名并自行核对外部材料的授权范围。
+
+## 0.4 版 · 课堂演示
+
+1. 先读封面，再点「翻开图志」，依次切换维也纳与巴斯。对照城市照片与下方可拖动的解释性模型。
+2. 进入「旅行地图」，在 1908 年印度之旅开启声景，再选「会友与讲学」中的 1928 年苏联之行。留意年表提供的地点精度。
+3. 选择「通信与战事」，播放时间层，比较 1914 年背景线与 1939 年短波广播。音效分别为低音、短促高音等项目创作的提示音，不是历史录音。
+4. 在「作品选读」听两段德语，然后从「史料」展开影像署名。若要部署静态网站，请保留目录结构，以 index.html 为主页。
+
+## 媒体、版本与许可
+
+- [六张照片的逐项元数据](data/image-credits.json)。网页使用同名 WebP 副本，另有显示裁切和低饱和调色。Mike Peel 与 Isiwal 的两幅照片及其衍生图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享，其余四幅据 Commons 记录为公有领域。原始文件见 assets/images。
+- Stefan Zweig, “Brief einer Unbekannten”, in *Amok. Novellen einer Leidenschaft*, Leipzig: Insel-Verlag, 1922，正文第 209 页起，信首题辞核对自 [Project Gutenberg 57850](https://www.gutenberg.org/ebooks/57850)。回忆录引文定位为 1942 年版第一章首段句末，未逐页对勘初版影印本。译文为项目试译。
+- assets/reading-0.wav 与 reading-1.wav 为 [Piper de_DE-thorsten-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium) 合成的德语选读，模型卡标注语音数据集 CC0。页面默认静音；朗读与事件提示音独立控制。
+- Three.js r169 与 OrbitControls 的 MIT 许可见 [assets/LICENSE](assets/LICENSE)，后者已改用本地相对路径。
+- 版式依据 [StyleKit Editorial](https://www.stylekit.top/api/design/editorial/design.md?locale=zh)。检查结果见 [验收记录](验收记录.md)。
