@@ -1,6 +1,6 @@
 # 昨日世界的地图｜茨威格欧洲流亡图志
 
-一个以《昨日的世界》为阅读入口、围绕维也纳—萨尔茨堡—伦敦—巴斯四地展开的数字人文课程原型。
+一个以《昨日的世界》为阅读入口，把茨威格的四段欧洲居住经历与大学求学、远途旅行、会友讲学和流亡返欧并置的数字人文课程原型。
 
 ## 打开作品
 
@@ -21,16 +21,20 @@
 - `styles.css`：排版、响应式布局与地图视觉风格。
 - `app.js`：城市点选、路线标记与插画切换。
 - `data/places.json`：城市节点的结构化研究草表，含坐标精度、日期状态与核验备注。
+- `data/travel-events.json`：从 SZD 生平年表摘录并转述的精选旅行事件，保留 TEI 事件编号与逐条链接。
 - `data/source-register.csv`：来源登记表。
+- `assets/world-land.svg`：基于 Natural Earth 1:110m 陆地数据生成的简化世界底图；标注与路线另在页面 SVG 中。
 
 ## 参考与数据线索
 
 - [Stefan Zweig Digital — Lebenskalender](https://chpollin.github.io/SZD/lebenskalender/)
+- [SZDBIO — TEI/XML biography](https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml) — 本版行程的主要事件来源。XML 署名 Oliver Matuschek，馆藏机构为 Literaturarchiv Salzburg，项目页标注 CC BY 4.0。可逐项用 `SZDBIO` 事件编号打开原始条目。
 - [Stefan Zweig Digital — Project](https://chpollin.github.io/SZD/project/)
 - [SZD source repository](https://github.com/chpollin/SZD)
 - [SZD Zenodo record](https://zenodo.org/records/17421555)
 - [Fredonia student digital humanities projects](https://www.fredonia.edu/news/articles/english-students-create-stefan-zweig-digital-humanities-projects)
 - [Stefan Zweig Centre Salzburg](https://stefan-zweig-zentrum.at/)
+- [Natural Earth — world land GeoJSON](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) — 用于生成简化世界底图；Natural Earth 数据为公有领域。
 - Zweig, Stefan. *Die Welt von Gestern: Erinnerungen eines Europäers*. Stockholm: Bermann-Fischer, 1942. 本项目将回忆录视为带有事后叙述视角的第一人称材料，不把记忆叙述直接等同于完整档案记录。
 
 ## 下一轮最有价值的工作
@@ -42,4 +46,4 @@
 
 ## 许可
 
-本项目页面、结构化编辑草表和原创 SVG 插画按 CC BY 4.0 发布；引用的外部机构页面和档案数据分别遵从其来源许可。复用者需保留来源署名并自行核对外部材料的授权范围。
+本项目页面、结构化编辑草表和原创城市 SVG 插画按 CC BY 4.0 发布。旅行事件为对 Oliver Matuschek / Literaturarchiv Salzburg 的 SZDBIO 生平年表的归纳与转述，依 CC BY 4.0 保留署名与来源；世界底图取自 Natural Earth 公有领域数据。外部机构页面和档案材料分别遵从其来源许可。复用者需保留来源署名并自行核对外部材料的授权范围。

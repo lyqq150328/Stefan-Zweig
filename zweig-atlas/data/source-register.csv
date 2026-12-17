@@ -1,8 +1,10 @@
 source_id,title,publisher_or_host,url,role,status
 SZD-LIFE,Stefan Zweig Digital Lebenskalender,Stefan Zweig Digital,https://chpollin.github.io/SZD/lebenskalender/,Biographical event index,To verify event by event
+SZDBIO,Stefan Zweig biography TEI,Oliver Matuschek / Literaturarchiv Salzburg,https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml,Travel events and biographical dates,CC BY 4.0 per TEI publication statement; reviewed for selected travel events
 SZD-PROJECT,Stefan Zweig Digital Project,Stefan Zweig Digital,https://chpollin.github.io/SZD/project/,Project and data-model context,Project page inspected
 SZD-CODE,Stefan Zweig Digital source repository,GitHub,https://github.com/chpollin/SZD,Code and implementation reference,Provided by user; inspect relevant files before reuse
 SZD-ZENODO,Stefan Zweig Digital Zenodo record,Zenodo,https://zenodo.org/records/17421555,Potential data source,License and files need inspection before use
 FREDONIA,Fredonia student digital humanities projects,State University of New York at Fredonia,https://www.fredonia.edu/news/articles/english-students-create-stefan-zweig-digital-humanities-projects,Presentation reference,Provided by user; student project not archival authority
 SZ-CENTRE,Stefan Zweig Centre Salzburg,Stefan Zweig Centre Salzburg,https://stefan-zweig-zentrum.at/,Institutional research context,Consult for local biography and place details
+NATURAL-EARTH,World land GeoJSON 1:110m,Natural Earth,https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson,Base geography for world map,Public domain data; simplified to project SVG
 MEMOIR,Die Welt von Gestern: Erinnerungen eines Europäers,Stefan Zweig,Print edition first published 1942,First-person memoir context,Edition and page references to add when passages are analyzed

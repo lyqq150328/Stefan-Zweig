@@ -9,3 +9,51 @@ function selectCity(id){const c=cities[id];if(!c)return;tabs.forEach(b=>{const a
 tabs.forEach(b=>b.addEventListener('click',()=>selectCity(b.dataset.city)));
 markers.forEach(m=>{m.addEventListener('click',()=>{selectCity(m.dataset.city);document.querySelector('#journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}})});
 selectCity('vienna');
+
+const travelData=JSON.parse(document.querySelector('#travel-data').textContent);
+const groups={
+  studies:['berlin','paris1902','britain1906','asia1908','rolland1911','americas1911'],
+  encounters:['zurich1917','italy1921','paris1922','germany1925','russia1928','london1933'],
+  exile:['america1935','southamerica1936','last-austria1937','northamerica1938','paris1940']
+};
+const tripTabs=[...document.querySelectorAll('.trip-tab')];
+const placePoints=[...document.querySelectorAll('.travel-point')];
+let activeGroup='studies';
+function showTrip(id){
+  const trip=travelData.find(t=>t.id===id);if(!trip)return;
+  document.querySelectorAll('.trip-event').forEach(b=>{const on=b.dataset.event===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+  document.querySelector('#journey-count').textContent=String(groups[activeGroup].indexOf(id)+1).padStart(2,'0')+' / '+String(groups[activeGroup].length).padStart(2,'0');
+  const route=document.querySelector('#active-route');route.setAttribute('d',trip.path||'');route.classList.toggle('visible',Boolean(trip.path));
+  placePoints.forEach(p=>p.classList.toggle('active',trip.places.includes(p.dataset.place)));
+  const detail=document.querySelector('#trip-detail');detail.replaceChildren();
+  const meta=document.createElement('p');meta.className='trip-detail-meta';meta.textContent=trip.period+'  /  '+trip.route;
+  const heading=document.createElement('h3');heading.textContent=trip.title;
+  const copy=document.createElement('p');copy.className='trip-detail-copy';copy.textContent=trip.text;
+  const citation=document.createElement('a');citation.className='trip-source';citation.href=trip.url;citation.target='_blank';citation.rel='noreferrer';citation.textContent=trip.source+' ↗';
+  detail.append(meta,heading,copy,citation);
+}
+function setTripGroup(id,eventId=null){
+  if(!groups[id])return;activeGroup=id;
+  tripTabs.forEach(b=>{const selected=b.dataset.trip===id;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected))});
+  const list=document.querySelector('#trip-events');list.replaceChildren();
+  groups[id].forEach((eventId,index)=>{
+    const trip=travelData.find(t=>t.id===eventId);if(!trip)return;
+    const button=document.createElement('button');button.type='button';button.className='trip-event';button.dataset.event=trip.id;button.setAttribute('aria-pressed','false');
+    const num=document.createElement('span');num.className='trip-event-no';num.textContent=String(index+1).padStart(2,'0');
+    const title=document.createElement('span');title.className='trip-event-title';title.textContent=trip.title;
+    const date=document.createElement('span');date.className='trip-event-date';date.textContent=trip.period.split('·')[0].trim();
+    button.append(num,title,date);button.addEventListener('click',()=>showTrip(trip.id));list.append(button);
+  });
+  showTrip(groups[id].includes(eventId)?eventId:groups[id][0]);
+}
+tripTabs.forEach(b=>b.addEventListener('click',()=>setTripGroup(b.dataset.trip)));
+placePoints.forEach(p=>{
+  p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','地图地点：'+p.dataset.place);
+  const locate=()=>{
+    let trip=travelData.find(t=>groups[activeGroup].includes(t.id)&&t.places.includes(p.dataset.place));
+    if(!trip)trip=travelData.find(t=>t.places.includes(p.dataset.place));
+    if(trip){const group=Object.keys(groups).find(k=>groups[k].includes(trip.id));setTripGroup(group,trip.id)}
+  };
+  p.addEventListener('click',locate);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();locate()}});
+});
+setTripGroup('studies','asia1908');

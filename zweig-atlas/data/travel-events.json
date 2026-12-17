@@ -1,0 +1,266 @@
+{
+  "data_version": "0.2",
+  "data_title": "精选旅行事件",
+  "source": {
+    "title": "Biographie / SZDBIO TEI",
+    "author": "Oliver Matuschek",
+    "institution": "Literaturarchiv Salzburg",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml",
+    "license": "CC BY 4.0 per TEI publication statement"
+  },
+  "scope_note": "Curated journey events. Map paths are schematic and do not assert exact routes or stopover coordinates.",
+  "events": [
+    {
+      "id": "berlin",
+      "period": "1902 · 求学",
+      "title": "从维也纳到柏林",
+      "route": "WIEN → BERLIN",
+      "places": [
+        "vienna",
+        "berlin"
+      ],
+      "path": "M491 92 L499 88",
+      "text": "1900 年在维也纳大学注册学习哲学与文学史；1902 年赴柏林继续第四学期。求学让他的地理经验从帝国首都开始伸向德语文化圈。",
+      "source": "SZD 生平年表 · SZDBIO.6 / SZDBIO.9",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.9"
+    },
+    {
+      "id": "paris1902",
+      "period": "1902 · 初游",
+      "title": "布鲁塞尔，然后巴黎",
+      "route": "BRUSSELS → PARIS",
+      "places": [
+        "brussels",
+        "paris"
+      ],
+      "path": "M450 108 L453 118",
+      "text": "1902 年 8 月，茨威格在布鲁塞尔初次遇见比利时诗人埃米尔·维尔哈伦，随后前往巴黎。这是青年时期跨越语言与文学圈的早期旅行。",
+      "source": "SZD 生平年表 · SZDBIO.10",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.10"
+    },
+    {
+      "id": "britain1906",
+      "period": "1906 · 游学",
+      "title": "伦敦、牛津、约克与苏格兰",
+      "route": "LIÈGE → BRUSSELS → LONDON → OBAN",
+      "places": [
+        "liege",
+        "brussels",
+        "london",
+        "oxford",
+        "york",
+        "oban",
+        "berlin"
+      ],
+      "path": "M457 106 L450 108 L447 105 L449 110 L455 97 L438 80 L499 88",
+      "text": "1906 年 4 至 8 月的旅程包括伦敦、牛津、约克与苏格兰奥班；去程经列日、布鲁塞尔，返程经柏林。地图把年表列出的停留串起，不能视作逐日行车路线。",
+      "source": "SZD 生平年表 · SZDBIO.14",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.14"
+    },
+    {
+      "id": "asia1908",
+      "period": "1908–1909 · 海路远行",
+      "title": "经印度、缅甸，抵达锡兰",
+      "route": "TRIESTE → INDIA → BURMA → CEYLON → ITALY → PARIS",
+      "places": [
+        "trieste",
+        "india",
+        "burma",
+        "ceylon",
+        "italy",
+        "paris"
+      ],
+      "path": "M504 126 L622 155 L673 174 L654 203 L490 143 L453 118",
+      "text": "年表记载，1908 年 12 月初从的里雅斯特出发，前往印度、缅甸（今缅甸）与锡兰（今斯里兰卡）；返程乘 Lützow 号经意大利回法国，并在巴黎停留。当前记录到国家和地区层级，没有补造停靠港口。",
+      "source": "SZD 生平年表 · SZDBIO.19（日期：1908-12 至 1909-03）",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.19"
+    },
+    {
+      "id": "rolland1911",
+      "period": "1911 · 相遇",
+      "title": "在巴黎遇见罗曼·罗兰",
+      "route": "PARIS · 20—21 FEBRUARY",
+      "places": [
+        "paris"
+      ],
+      "path": "M447 107 L453 118",
+      "text": "1911 年 2 月，茨威格在巴黎首次会见罗曼·罗兰。此后两人保持通信与思想往来；这次相遇让地图上的城市节点连接到跨国知识与友谊网络。",
+      "source": "SZD 生平年表 · SZDBIO.20",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.20"
+    },
+    {
+      "id": "americas1911",
+      "period": "1911 · 海外旅程",
+      "title": "从瑟堡横渡大西洋",
+      "route": "CHERBOURG → NEW YORK → CARIBBEAN → PANAMA",
+      "places": [
+        "cherbourg",
+        "newyork",
+        "caribbean",
+        "panama"
+      ],
+      "path": "M451 115 Q340 53 237 112 L270 194 L279 218",
+      "text": "1911 年 2 至 4 月，茨威格从瑟堡乘船前往纽约，随后访问北美城市、加拿大、加勒比地区与巴拿马。这里用概略路线呈现行程方向，不代表船舶的精确航线。",
+      "source": "SZD 生平年表 · SZDBIO.22",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.22"
+    },
+    {
+      "id": "zurich1917",
+      "period": "1917–1919 · 瑞士",
+      "title": "苏黎世与瑞士岁月",
+      "route": "ZURICH · SWITZERLAND",
+      "places": [
+        "zurich"
+      ],
+      "path": "M491 92 L475 112",
+      "text": "1917 年，茨威格与 Friderike 前往苏黎世；随后在瑞士从事记者工作，直至 1919 年。这段经历发生在战争期间，也使中立国瑞士成为他观察欧洲的一个位置。",
+      "source": "SZD 生平年表 · SZDBIO.34",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.34"
+    },
+    {
+      "id": "italy1921",
+      "period": "1921 · 旅行",
+      "title": "与 Friderike 同游意大利",
+      "route": "ITALY · SPRING 1921",
+      "places": [
+        "italy"
+      ],
+      "path": "M491 92 L490 143",
+      "text": "1921 年春，茨威格与 Friderike 在意大利旅行。年表记录了行程日期与旅伴，但未在这条概述中列出所有停靠城市，因此地图只标示国家范围。",
+      "source": "SZD 生平年表 · SZDBIO.42",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.42"
+    },
+    {
+      "id": "paris1922",
+      "period": "1922 · 旅行",
+      "title": "再访巴黎",
+      "route": "PARIS · SPRING 1922",
+      "places": [
+        "paris"
+      ],
+      "path": "M491 92 L453 118",
+      "text": "1922 年 3 月，茨威格再次访问巴黎。对他而言，巴黎既是旅行目的地，也是一处能够与欧洲文学同行相遇的文化空间。后一层解释属于研究线索，仍需结合日记、书信或作品文本展开。",
+      "source": "SZD 生平年表 · SZDBIO.43",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.43"
+    },
+    {
+      "id": "germany1925",
+      "period": "1925 · 会友与纪念地",
+      "title": "与罗曼·罗兰相会于德国",
+      "route": "LEIPZIG → WEIMAR → DRESDEN → SALZBURG",
+      "places": [
+        "leipzig",
+        "weimar",
+        "berlin",
+        "salzburg"
+      ],
+      "path": "M504 91 L510 94 L499 88 L491 92",
+      "text": "1925 年 6 月，茨威格经慕尼黑前往莱比锡，在德国亨德尔音乐节与罗曼·罗兰相会；两人随后同去魏玛，参访尼采档案馆，再经德累斯顿、维也纳返萨尔茨堡。",
+      "source": "SZD 生平年表 · SZDBIO.46",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.46"
+    },
+    {
+      "id": "russia1928",
+      "period": "1928 · 苏联",
+      "title": "托尔斯泰诞辰百年纪念之行",
+      "route": "RUSSIA · 7—20 SEPTEMBER",
+      "places": [
+        "russia"
+      ],
+      "path": "",
+      "text": "1928 年 9 月，茨威格赴苏联参加列夫·托尔斯泰诞辰一百周年纪念活动，并把旅途印象记入笔记。SZD 年表此条没有给出更细的城市路线。",
+      "source": "SZD 生平年表 · SZDBIO.53",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.53"
+    },
+    {
+      "id": "london1933",
+      "period": "1933 · 访问与返程",
+      "title": "伦敦开工，经巴黎返回",
+      "route": "LONDON → PARIS → SALZBURG",
+      "places": [
+        "london",
+        "paris"
+      ],
+      "path": "M447 105 L453 118 L491 92",
+      "text": "1933 年秋，茨威格访问伦敦并开始写作《玛丽·斯图亚特》，返程经过巴黎。欧洲旅行此时已在政治局势中显出新的不安。",
+      "source": "SZD 生平年表 · SZDBIO.64",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.64"
+    },
+    {
+      "id": "america1935",
+      "period": "1935 · 流亡中的往返",
+      "title": "从尼斯驶往纽约",
+      "route": "NICE → NEW YORK → LONDON",
+      "places": [
+        "nice",
+        "newyork",
+        "london"
+      ],
+      "path": "M475 130 Q350 63 237 112 L447 105",
+      "text": "1935 年 1 月，茨威格从尼斯乘船前往纽约，数次会见美国出版人 Ben Huebsch；返程的 Manhattan 号于 2 月抵达伦敦。出版网络、跨洋交通与流亡生活在这段旅程中交汇。",
+      "source": "SZD 生平年表 · SZDBIO.68",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.68"
+    },
+    {
+      "id": "southamerica1936",
+      "period": "1936 · 南美洲",
+      "title": "里约、彼得罗波利斯与布宜诺斯艾利斯",
+      "route": "SOUTHAMPTON → VIGO → LISBON → RIO → BUENOS AIRES",
+      "places": [
+        "southampton",
+        "vigo",
+        "lisbon",
+        "rio",
+        "buenos-aires"
+      ],
+      "path": "M445 109 L430 145 L422 155 L312 259 L292 309",
+      "text": "1936 年的航程从英国出发，途经维戈、里斯本抵达里约；茨威格还前往彼得罗波利斯，并继续到布宜诺斯艾利斯参加国际笔会大会，之后返回英国。彼得罗波利斯是巴西境内的地点，未在这张小比例尺图上单独定位。",
+      "source": "SZD 生平年表 · SZDBIO.73",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.73"
+    },
+    {
+      "id": "last-austria1937",
+      "period": "1937 · 最后一次返乡",
+      "title": "布拉格、维也纳与告别母亲",
+      "route": "LONDON → PRAGUE → VIENNA → ZURICH",
+      "places": [
+        "london",
+        "prague",
+        "vienna",
+        "zurich"
+      ],
+      "path": "M447 105 L506 100 L491 92 L475 112",
+      "text": "1937 年 11 月，茨威格从伦敦飞往布拉格，再前往维也纳探望母亲 Ida。这是他最后一次访问奥地利；随后经苏黎世返回伦敦。",
+      "source": "SZD 生平年表 · SZDBIO.76",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.76"
+    },
+    {
+      "id": "northamerica1938",
+      "period": "1938–1939 · 讲学之旅",
+      "title": "一场横跨美国与加拿大的巡讲",
+      "route": "SOUTHAMPTON → NORTH AMERICA → SOUTHAMPTON",
+      "places": [
+        "southampton",
+        "newyork",
+        "toronto"
+      ],
+      "path": "M445 109 Q340 51 237 112 L219 99 L445 109",
+      "text": "1938 年 12 月至 1939 年 3 月，茨威格与 Lotte Altmann 从南安普敦出发，进行美国与加拿大巡讲，行程覆盖多座城市，随后返回英国。地图只选取起点、纽约和多伦多作为可读锚点。",
+      "source": "SZD 生平年表 · SZDBIO.82",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.82"
+    },
+    {
+      "id": "paris1940",
+      "period": "1940 · 最后一次返欧",
+      "title": "在巴黎的研究与演讲",
+      "route": "PARIS · APRIL 1940",
+      "places": [
+        "paris"
+      ],
+      "path": "M447 105 L453 118",
+      "text": "1940 年 4 月，茨威格前往巴黎进行研究与演讲，并在 Radio Paris 发言、于 Théâtre Marigny 演讲。6 月，他和 Lotte 从利物浦乘船离开欧洲。巴黎之行因此成为他离开欧洲前的最后一段短暂返欧旅程。",
+      "source": "SZD 生平年表 · SZDBIO.89—.92",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"
+    }
+  ]
+}
