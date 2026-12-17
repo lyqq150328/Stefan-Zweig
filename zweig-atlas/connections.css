@@ -1,0 +1,56 @@
+#people .zn-wrap{--zn-copper:#dfb985;--zn-fine:#b6976947;--zn-dim:#b0bcbf;max-width:1520px;margin:auto;padding:clamp(22px,3vw,52px) clamp(18px,4.4vw,78px) 64px;color:#f2eadd;font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+#people .zn-meta,#people .zn-wrap small,#people .zn-wrap button,#people .zn-picker,#people .zn-picker select,#people .zn-turn{font:13px/1.7 Inter,"Microsoft YaHei",sans-serif;letter-spacing:.045em}
+#people .zn-meta{color:var(--zn-copper);letter-spacing:.12em;font-size:12px}
+#people .zn-wrap h2,#people .zn-wrap h3{font:normal clamp(30px,3.4vw,56px)/1.35 "Songti SC",SimSun,serif;letter-spacing:.05em;margin:8px 0 14px;color:inherit}
+#people .zn-wrap h3{font-size:clamp(25px,2.45vw,41px);margin:12px 0 0}
+#people .zn-filter,#people .zn-index,#people .zn-turn,#people .zn-picker,#people .zn-peer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#people .zn-filter{justify-content:flex-start;gap:clamp(6px,2vw,32px);border-bottom:1px solid var(--zn-fine)}
+#people .zn-wrap button{cursor:pointer;color:var(--zn-dim);padding:8px 5px;min-height:38px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0}
+#people .zn-wrap button:is(:hover,[aria-pressed=true]){color:var(--zn-copper);border-color:currentColor}
+#people .zn-wrap button:disabled{opacity:.35;cursor:default}
+#people .zn-wrap :focus-visible{outline:2px solid #f4d9a6;outline-offset:2px}
+#people .zn-layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(340px,1fr);gap:clamp(22px,4vw,70px);align-items:start;margin-top:26px}
+#people .zn-map{background:radial-gradient(ellipse at 50% 43%,#203b466e,transparent 70%)}
+#people .zn-graph{display:block;width:100%;height:auto;overflow:visible}
+#people .zn-rings,#people .zn-ray,#people .zn-arc{fill:none;stroke:#b6976935;stroke-width:1}
+#people .zn-ray{stroke:#c0ac8a70}
+#people .zn-ray.zn-on,#people .zn-arc{stroke:#dcb47e;stroke-width:1.5}
+#people .zn-arc{stroke-dasharray:3 6;opacity:.82}
+#people .zn-graph a{cursor:pointer;text-decoration:none}
+#people .zn-graph a circle{fill:#beaa8a;stroke:#0b1821;stroke-width:1.5}
+#people .zn-graph text{font:17px "Songti SC",SimSun,serif;fill:#e3ded4;paint-order:stroke;stroke:#09141c;stroke-width:3px}
+#people .zn-graph .zn-hub{font:italic 21px Georgia,serif;fill:var(--zn-copper)}
+#people .zn-graph a:is(:hover,:focus,[aria-current=true]) text{fill:#ffd69b;font-weight:bold}
+#people .zn-graph a:is(:hover,:focus,[aria-current=true]) circle{fill:#fff0c6;stroke:#bb9057;stroke-width:4;r:6px}
+#people .zn-picker{border-block:1px solid var(--zn-fine);padding:9px 0;color:var(--zn-dim)}
+#people .zn-picker select{max-width:100%;background:#0c1c25;color:#f5e7ce;border:1px solid var(--zn-fine);padding:8px}
+#people .zn-wrap small{display:block;font-size:12px;color:var(--zn-dim);letter-spacing:.015em}
+#people .zn-key{margin-top:13px}
+#people .zn-sheet{margin:0;padding:0 0 12px;color:inherit;background:none;min-width:0}
+#people .zn-sheet i{color:var(--zn-dim);font:italic 19px/1.45 Georgia,serif}
+#people .zn-sheet p{font:16px/1.95 "Songti SC",SimSun,serif;margin:12px 0;color:#e5e0d7}
+#people .zn-sheet h4{font:normal 17px/1.6 "Songti SC",SimSun,serif;margin:21px 0 6px;color:var(--zn-copper);letter-spacing:.09em}
+#people .zn-letter{border-block:1px solid var(--zn-fine);padding:0 0 5px;margin-bottom:20px;background:linear-gradient(120deg,#bf9e650a,transparent)}
+#people .zn-index{margin-bottom:14px}
+#people .zn-index button{flex:1;font:16px Georgia,serif}
+#people .zn-pair{font-size:15px;margin-top:8px}
+#people .zn-sheet blockquote{font:italic clamp(23px,2.2vw,36px)/1.23 Georgia,serif;color:#f3d4a5;margin:15px 0;padding:0;border:none}
+#people .zn-turn{margin-top:10px;color:var(--zn-dim)}
+#people .zn-sheet a{color:var(--zn-copper)}
+#people .zn-peer{padding:12px 0;text-decoration:none;border-top:1px solid var(--zn-fine);font-size:15px}
+#people .zn-peer span{font-size:13px;color:var(--zn-dim)}
+#people .zn-peer:hover span{color:#fff}
+@media(max-width:850px){
+  #people .zn-layout{grid-template-columns:minmax(0,1fr);margin-top:14px}
+  #people .zn-map{max-width:610px;width:100%;margin:auto}
+  #people .zn-filter{gap:4px;justify-content:space-between}
+  #people .zn-filter button{padding-inline:2px;font-size:12px}
+  #people .zn-picker select{font-size:14px}
+  #people .zn-graph text{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #people .zn-arc{animation:zn-post 8s linear infinite}
+  #people .zn-letter [aria-live]{animation:zn-read .36s ease-out}
+  @keyframes zn-post{to{stroke-dashoffset:-90}}
+  @keyframes zn-read{from{opacity:.25;transform:translateY(5px)}}
+}

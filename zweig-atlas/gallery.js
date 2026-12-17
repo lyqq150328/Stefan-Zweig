@@ -59,9 +59,9 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting&&!more.hidden)more.click()}
 new ResizeObserver(()=>{if(gallery.clientWidth)resizeCards()}).observe(gallery);
 document.fonts.ready.then(resizeCards);
 const papers=[
- ['casa','山城里的最后几个月','1941 年，斯特凡·茨威格和妻子洛特·茨威格在巴西彼得罗波利斯安顿下来。他在流亡中写下欧洲的往事。这幢房子如今是纪念馆。','1942 年 2 月 22 日，两人在这里自杀身亡，次日被发现。留下的德文声明由斯特凡署名。','<a href="https://casastefanzweig.org/" target="_blank" rel="noreferrer">访问巴西故居纪念馆 ↗</a>'],
+ ['casa','山城里的最后几个月','1941 年，斯特凡·茨威格和妻子洛特·茨威格在巴西彼得罗波利斯安顿下来。他在流亡中写下欧洲的往事。这幢房子如今是纪念馆。','1942 年 2 月 22 日至 23 日间，两人在这里自杀身亡，23 日被发现。声明落款为 22 日，生平年表将死亡记在 23 日。留下的德文声明由斯特凡署名。','<a href="https://casastefanzweig.org/" target="_blank" rel="noreferrer">访问巴西故居纪念馆 ↗</a>'],
  ['declaration','声明的开头','手稿题名用葡萄牙语写作 Declaração。正文开头，茨威格向接纳他和作品的巴西致谢。','他接着写到自己的语言所及的世界已经消逝，精神上的故乡欧洲也在自我毁灭。这是他对自身处境的讲述，洛特的经历需要另从她的材料中寻找。','<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:%C3%9Altima_vers%C3%A3o_da_Declara%C3%A7%C3%A3o_de_agradecimento_ao_Brasil,_que_Zweig_deixou_em_cima_da_c%C3%B4moda_antes_de_se_suicidar.jpg">查看手稿来源与原图 ↗</a>'],
- ['villa2','再读序言','回到书的开头。他说起「我的一生」，随即又问，指的是哪一段人生？第一次大战以前，第二次大战以前，还是此时此刻？','这本书留下的，不止一座消失的城市。还有一张张可以坐下读报的桌子，一条上山的路，和那些曾经走上这条路来敲门的朋友。','<a href="#folio/stefan-zweig-1927">重读序言 · 德文 PDF 第 5–6 页 →</a>']
+ ['bath-royal-crescent','光的孩子',ZWEIG_ENDING.note,'<span lang="de">'+ZWEIG_ENDING.de+'</span><strong>'+ZWEIG_ENDING.zh+'</strong>','<small>'+ZWEIG_ENDING.source+'</small>']
 ];
 let sheet=0,paperSound;
 const rustle=$('#rustle');
@@ -87,6 +87,8 @@ function turnPage(i,animate=false){
  const reverse=i<sheet;sheet=i;
  const [pic,title,text,end,link]=papers[i],alt=plates.find(a=>a[0]===pic)[4];
  $('#leaves').innerHTML='<figure><a href="'+src(pic)+'" target="_blank"><img alt="'+alt+'" src="'+src(pic)+'"></a><figcaption>'+alt+' · 点击放大</figcaption></figure><article><h3>'+title+'</h3><p>'+text+'</p><p>'+end+'</p>'+link+'</article>';
+ $('#last-title').textContent=i===2?'回到巴斯，自传的最后一页':'彼得罗波利斯，最后的住处';
+ $('#farewell .eyebrow').textContent=i===2?'BATH　/　1939 · 回忆录中的时间':'PETRÓPOLIS　/　1942';
  $('#leaf-num').textContent=(i+1)+' / '+papers.length;
  $('#back-page').disabled=i===0;$('#next-page').disabled=i===papers.length-1;
  if(animate){
@@ -98,13 +100,13 @@ function turnPage(i,animate=false){
  }
 }
 $('#back-page').onclick=()=>turnPage(sheet-1,true);$('#next-page').onclick=()=>turnPage(sheet+1,true);
-const names={top:'总览',journey:'四座居所',scene3d:'三维漫游',travels:'旅行地图',reading:'作品选读',farewell:'终章',method:'阅读方法',sources:'史料与来源',folio:'图文选页'};
+const names={top:'序幕',era:'欧洲编年',people:'友人与书信',books:'作品年表',reading:'作品选读',scene3d:'四城光影',journey:'四座居所',travels:'旅行地图',archive:'图志',farewell:'终章',sources:'史料与来源',method:'阅读方法',folio:'图文选页'};
 let currentPanel='';
 history.scrollRestoration='manual';
 function routePanel(){
  let [key,arg]=location.hash.slice(1).split('/');
  if(!Object.hasOwn(names,key))key='top';
- if(currentPanel==='top'){storedY=window.scrollY;lastFocus=document.activeElement}
+ if(currentPanel==='archive'){storedY=window.scrollY;lastFocus=document.activeElement}
  if(playing)resetRead();
  if(playTimer)playButton.click();
  if(currentPanel==='scene3d'&&$('#rotate-toggle').getAttribute('aria-pressed')==='true')$('#rotate-toggle').click();
@@ -126,11 +128,17 @@ function routePanel(){
   selectCity(city);
  }
  if(key==='travels'&&arg){const group=Object.keys(groups).find(k=>groups[k].includes(arg));if(group)setTripGroup(group,arg)}
- if(key==='farewell')turnPage(arg==='2'?1:0);
+ if(key==='era')showEra(arg);
+ if(key==='people')showPeople(arg);
+ if(key==='books')showBooks(arg);
+ chooseScore(key,arg);
+ if(key==='farewell')turnPage(arg==='3'?2:arg==='2'?1:0);
+ if(key==='folio')$('#section-nav a').href='#archive';else $('#section-nav a').href='#top';
+ $('#section-nav a').textContent=key==='folio'?'← 返回图志':'← 返回序幕';
  const panel=document.getElementById(key);panel.tabIndex=-1;
- document.title=(key==='top'?'从漫游到流亡':key==='folio'?$('#essay h2').textContent:names[key])+'｜茨威格的世界';
- if(key==='top'){resizeCards();lastFocus?.focus({preventScroll:true})}else panel.focus({preventScroll:true});
- window.scrollTo(0,key==='top'?storedY:0);currentPanel=key;
+ document.title=(key==='top'?'战火中的欧洲':key==='folio'?$('#essay h2').textContent:names[key])+'｜茨威格的世界';
+ if(key==='archive'){resizeCards();lastFocus?.focus({preventScroll:true})}else panel.focus({preventScroll:true});
+ window.scrollTo(0,key==='archive'?storedY:0);currentPanel=key;
 }
 window.addEventListener('hashchange',routePanel);
 window.addEventListener('keydown',e=>{

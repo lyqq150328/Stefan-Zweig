@@ -1,0 +1,60 @@
+@font-face{font-family:ZTitle;src:url(assets/exhibit/title.ttf)}@font-face{font-family:Archive;src:url(assets/exhibit/cormorant.woff2)}
+:root{--ink:#f3ebdb;--paper:#09141c;--gray:#b2b9b9;--line:#cbb48a36;--rose:#e3be84;--indigo:#e8be80;--serif:Archive,Georgia,"Songti SC",SimSun,serif}
+html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font-size:15px}
+[hidden]{display:none!important}
+.topbar,main{max-width:none;padding-inline:4vw}
+.topbar{height:75px;min-height:0;flex-wrap:nowrap;background:#08121a}
+.brand{font:18px var(--serif);letter-spacing:.06em;white-space:nowrap}
+.brand-mark{font:italic 38px Archive,serif;color:var(--rose)}
+nav{gap:clamp(12px,1.7vw,34px)}nav a:hover,nav a[aria-current=page],#score,.rubric,.eyebrow{color:var(--rose)}
+#score{font-size:13px;white-space:nowrap}#score i{font:13px Georgia;letter-spacing:-2px;margin-right:7px}
+#top{margin:0 -4vw;background:#071017}
+.curtain{background:url(assets/exhibit/overture.webp) 60% 38%/cover;display:flex;align-items:center;min-height:max(530px,calc(100svh - 194px));position:relative}
+.covercopy{margin:3vw 0 3vw 7vw;position:relative;text-shadow:0 2px 14px #071017}
+.rubric{font:500 14px Georgia;letter-spacing:.25em}
+#hero-title{font:normal clamp(58px,7vw,124px)/1.3 ZTitle,var(--serif);letter-spacing:.02em;margin:22px 0 5px;color:#fff1d5}
+.foreword{font:clamp(17px,1.5vw,24px)/1.6 var(--serif);letter-spacing:.12em}
+.epigraph{margin:clamp(30px,5vh,68px) 0 32px;border-left:1px solid #dbb98099;padding-left:22px}
+.epigraph q{font:italic clamp(22px,2.1vw,35px)/1.25 Archive,Georgia;color:#ecd1a7}
+.epigraph p{font:17px/1.6 var(--serif);margin:7px 0}.epigraph small{color:#c3bfb6}
+.entries,.cross{display:flex;align-items:center;gap:28px;font-size:14px}
+.entries a:first-child,.further{display:inline-block;background:#e5c38f;color:#121b20;padding:14px 26px;text-shadow:none;letter-spacing:.07em}
+.entries a:hover,.further:hover{background:#fff1d5;color:#111}
+#dates,.years{display:grid;grid-template-columns:repeat(8,1fr);padding:0 6vw;border-top:1px solid var(--line)}
+#dates a,.years a{position:relative;color:var(--gray);font:13px/1.6 var(--sans);padding:23px 0 20px 1vw;letter-spacing:.08em}
+#dates b,.years b{display:block;font:32px/1.3 Archive,Georgia;color:#ead6b7}
+#dates a:before,.years a:before{content:'';width:7px;height:7px;background:#b99a70;transform:rotate(45deg);position:absolute;top:-4px}
+#dates a:hover,.years a:hover,.years a[aria-current]{background:linear-gradient(#cea56426,transparent);color:var(--rose)}
+.years{padding:0;margin:32px 0}.epoch{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:center}
+.epoch img{height:clamp(360px,53vh,620px);object-fit:cover;filter:sepia(.26) saturate(.68)}
+.epoch article p,#essay p,#leaves p{font:17px/1.95 var(--serif)}
+.epoch .rubric{margin-bottom:20px}.cross{flex-wrap:wrap;gap:12px 24px;margin:22px 0}.cross a,.epoch small a{color:var(--rose)}
+h2{font:400 clamp(26px,2.7vw,44px)/1.3 var(--serif)}h3,.scene-button b,.city-tab strong,.tile strong,.key-row strong{font-family:var(--serif)}
+main>section:not(#top){margin-top:34px}
+.section-intro,.sources-intro,.trip-detail-copy,.scene3d-note{color:var(--gray)}
+body :is(.spread,.atlas-layout,.three-layout,.travel-layout,.reading,.method,.sources-inner,.tile,.method-card){background:#0e1c26;border-radius:0;padding:clamp(14px,2vw,30px)}
+body :is(.tile,.item,.shot,.scene,.book,.three-frame,.three-overlay,img,#find){border-radius:0}
+body .tile{padding:10px}.tile small{color:var(--gray)}
+body :is(.filters button,.listen,.book-controls button,#rustle,#more,#empty button,#section-nav a,.action,#speak,#event-play,.rotate-toggle,#map-zoom,.compare){background:var(--paper);color:var(--rose);border:1px solid #a890655e;border-radius:0}
+body :is(.filters button[aria-pressed=true],.listen[aria-pressed=true],#rustle[aria-pressed=true],#continue,#map-zoom[aria-pressed=true],.action){color:#101820;background:var(--rose)}
+body :is(.spread a:not(.action),.reading a,.sources-inner details a,.trip-source,.gorky-note a,.source-links a:hover){color:var(--rose)}
+.world-map,.europe-map{background:#142937}.world-map image,.europe-map image{filter:grayscale(1) sepia(.35);opacity:.36}
+#leaves strong{display:block;color:var(--rose);font-size:20px;margin-top:12px}
+#leaves [lang=de]{font:italic 22px/1.4 Archive,Georgia}
+#section-nav{margin-block:32px}#section-nav a{max-width:58%;white-space:normal}
+@media(prefers-reduced-motion:no-preference){.covercopy,.epoch,#leaves article{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:1070px){.topbar{height:auto;flex-wrap:wrap;padding-top:8px;gap:4px}.topbar nav{order:3;width:100%;overflow:auto;gap:21px;justify-content:flex-start;padding:4px 0;scrollbar-width:thin}.curtain{min-height:max(490px,calc(100svh - 213px))}.covercopy{margin-left:5vw}}
+@media(max-width:780px){
+ .epoch{grid-template-columns:1fr;gap:22px}.epoch img{height:230px;max-height:none}
+ #dates,.years{grid-template-columns:repeat(4,1fr);padding:0 4vw}.years{padding:0;margin:12px 0}
+ #dates a,.years a{font-size:11px;letter-spacing:0;padding:10px 0 13px 6px;border-top:1px solid var(--line)}
+ #dates b,.years b{font-size:24px}
+ .curtain{align-items:end;min-height:0;background:linear-gradient(transparent 140px,#07101755 230px,#071017 355px),url(assets/exhibit/overture.webp) 84% top/auto 370px no-repeat}
+ .covercopy{margin:236px 5vw 26px;flex:1}.rubric{font-size:11px}
+ #hero-title{font-size:clamp(39px,12.6vw,76px);margin:10px 0 4px}.foreword{font-size:15px;letter-spacing:.04em}
+ .epigraph{margin:22px 0;padding-left:12px}.epigraph q{font-size:20px}.epigraph p{font-size:15px}.epigraph small{font-size:11px}
+ .entries{gap:16px;font-size:13px}.entries a:first-child{padding:12px 16px}
+ body .three-layout{padding:6px}.three-overlay{left:8px;top:8px;right:8px;font-size:11px;padding:8px}
+ .topbar .brand{font-size:16px}main>section:not(#top){margin-top:20px}
+}

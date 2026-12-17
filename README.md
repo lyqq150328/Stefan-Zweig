@@ -1,12 +1,14 @@
-# 从漫游到流亡 · 茨威格的世界
+# 战火中的欧洲 · 茨威格的世界
 
 Stefan Zweig | 1881–1942
 
-**[在线浏览《从漫游到流亡》](https://lyqq150328.github.io/Stefan-Zweig/)**
+**[在线浏览《战火中的欧洲》](https://lyqq150328.github.io/Stefan-Zweig/)**
 
 当茨威格在《昨日的世界》里写下「我家」，他指的是维也纳、萨尔茨堡，还是巴斯？这部数字人文图志把回忆录与生平年表放在同一张地图上，追踪他从青年游历到战时流亡的经历。
 
-当前版本 **v0.5** 收录 20 篇图文、27 个旅行与时代事件、四座城市的交互式三维场景，以及德语选读和告别声明影像。
+当前版本 **v0.6** 从罗曼·罗兰的一封战时来信展开。八段欧洲编年连接 23 位人物、46 项作品与版本、27 个地图事件、20 篇图志与四座城市的六个实景视点。
+
+[战时通信](https://lyqq150328.github.io/Stefan-Zweig/zweig-atlas/#people/rolland) · [欧洲编年](https://lyqq150328.github.io/Stefan-Zweig/zweig-atlas/#era/1914) · [作品年表](https://lyqq150328.github.io/Stefan-Zweig/zweig-atlas/#books) · [素材署名](zweig-atlas/assets/exhibit/CREDITS.md)
 
 ## 在本地浏览
 
@@ -27,4 +29,4 @@ python serve.py
 - [页面验收记录](zweig-atlas/验收记录.md)
 - [历次版本](https://github.com/lyqq150328/Stefan-Zweig/tags)
 
-v0.1 至 v0.3 根据开发记录重建，v0.4 与 v0.5 来自原始项目存档。地图连线表示行程或事件关系，三维建筑为依据文字与照片制作的空间示意。
+v0.1 至 v0.3 根据开发记录重建，v0.4 与 v0.5 来自原始项目存档。地图连线表示行程或事件关系，四城以摄影浮雕呈现，景深为人工估计。
