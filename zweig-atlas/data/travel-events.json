@@ -1,6 +1,5 @@
 {
-  "data_version": "0.2",
-  "data_title": "精选旅行事件",
+  "data_version": "0.3",
   "source": {
     "title": "Biographie / SZDBIO TEI",
     "author": "Oliver Matuschek",
@@ -8,7 +7,7 @@
     "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml",
     "license": "CC BY 4.0 per TEI publication statement"
   },
-  "scope_note": "Curated journey events. Map paths are schematic and do not assert exact routes or stopover coordinates.",
+  "scope_note": "Curated travel, contact, war and displacement events. Map lines are schematic, not exact routes, correspondence traffic or troop movements.",
   "events": [
     {
       "id": "berlin",
@@ -259,6 +258,153 @@
       ],
       "path": "M447 105 L453 118",
       "text": "1940 年 4 月，茨威格前往巴黎进行研究与演讲，并在 Radio Paris 发言、于 Théâtre Marigny 演讲。6 月，他和 Lotte 从利物浦乘船离开欧洲。巴黎之行因此成为他离开欧洲前的最后一段短暂返欧旅程。",
+      "source": "SZD 生平年表 · SZDBIO.89—.92",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"
+    },
+    {
+      "id": "contact-verhaeren",
+      "period": "1902 · 文学相遇",
+      "title": "在布鲁塞尔遇见维尔哈伦",
+      "route": "BRUSSELS → PARIS · MEETING / JOURNEY",
+      "places": [
+        "brussels",
+        "paris"
+      ],
+      "path": "M450 96 L453 87",
+      "type": "contact",
+      "text": "1902 年 8 月，茨威格在布鲁塞尔首次遇见比利时诗人埃米尔·维尔哈伦，之后前往巴黎。这里动画连接的是年表明确记载的相遇地点与随后旅行，不代表信件的传递线路。",
+      "source": "SZD 生平年表 · SZDBIO.10",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.10"
+    },
+    {
+      "id": "war1914",
+      "period": "1914 · 第一次世界大战开始",
+      "title": "从萨拉热窝危机到维也纳军务",
+      "route": "SARAJEVO · VIENNA · SERBIA · HISTORICAL CONFLICT CONTEXT",
+      "places": [
+        "sarajevo",
+        "vienna",
+        "belgrade"
+      ],
+      "path": "M491 99 L501 108",
+      "type": "war",
+      "text": "1914 年 6 月萨拉热窝刺杀事件后，奥匈帝国于 7 月 28 日向塞尔维亚宣战。茨威格 7 月 30 日从比利时乘火车回到维也纳，12 月开始在陆军档案馆服役。地图连线表示政治冲突的地理背景，不是军队行进或战役路线。",
+      "source": "SZD 生平年表 · SZDBIO.26 / .28—.30",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.28"
+    },
+    {
+      "id": "war1915",
+      "period": "1915 · 加利西亚战区",
+      "title": "前往加利西亚战场",
+      "route": "VIENNA → GALICIAN THEATRE OF WAR*",
+      "places": [
+        "vienna",
+        "galicia"
+      ],
+      "path": "M491 99 L510 94",
+      "type": "war",
+      "text": "1915 年 7 月，茨威格受派前往加利西亚战区。这是生平年表记载的战地行程；由于条目只给出广阔战区名称，地图使用区域锚点，不标注具体战场或部队行动。",
+      "source": "SZD 生平年表 · SZDBIO.31",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.31"
+    },
+    {
+      "id": "war1918",
+      "period": "1918 · 停战",
+      "title": "战争停下之后",
+      "route": "11 NOVEMBER 1918 · ARMISTICE",
+      "places": [],
+      "path": "",
+      "type": "war",
+      "text": "1918 年 11 月 11 日，交战各方停战。茨威格此时身在瑞士；他的戏剧《耶利米》于次年 2 月在苏黎世首演。战争结束并未让旧欧洲原样归来。",
+      "source": "SZD 生平年表 · SZDBIO.35—.36",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.36"
+    },
+    {
+      "id": "contact-rolland",
+      "period": "1911 · 巴黎相遇",
+      "title": "在巴黎遇见罗曼·罗兰",
+      "route": "PARIS · FIRST MEETING",
+      "places": [
+        "paris"
+      ],
+      "path": "",
+      "type": "contact",
+      "text": "1911 年 2 月，茨威格在巴黎首次会见罗曼·罗兰；1925 年两人又在德国相见并一同前往魏玛。年表支持的是相遇和同行关系，本图志没有据此推算通信频率或信件数量。",
+      "source": "SZD 生平年表 · SZDBIO.20 / .46",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.20"
+    },
+    {
+      "id": "move1934",
+      "period": "1934 · 被迫离开萨尔茨堡",
+      "title": "搜查之后，迁居伦敦",
+      "route": "SALZBURG → LONDON · FORCED MOVE",
+      "places": [
+        "salzburg",
+        "london"
+      ],
+      "path": "M483 100 L450 90",
+      "type": "displacement",
+      "text": "1934 年 2 月，警方搜查茨威格位于卡普齐纳山的别墅。茨威格随后退出萨尔茨堡户籍，迁往伦敦并在 Portland Place 租住公寓。年表将政治压力、居所与迁居连在同一条记录中。",
+      "source": "SZD 生平年表 · SZDBIO.65",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.65"
+    },
+    {
+      "id": "annexation1938",
+      "period": "1938 · 德奥合并与禁书",
+      "title": "奥地利被吞并，作品遭焚毁",
+      "route": "AUSTRIA · ANNEXATION / BOOK BURNING",
+      "places": [
+        "vienna",
+        "salzburg"
+      ],
+      "path": "",
+      "type": "war",
+      "text": "1938 年 3 月，德军进入奥地利并宣布吞并。4 月，萨尔茨堡发生奥地利唯一一次公开焚书，茨威格的作品在被毁书目之中。地图标出年表所记的奥地利地点，不绘制未经材料支持的部队行进线。",
+      "source": "SZD 生平年表 · SZDBIO.77—.78",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.77"
+    },
+    {
+      "id": "broadcast1939",
+      "period": "1939 · 短波广播",
+      "title": "从伦敦向美国儿童广播",
+      "route": "LONDON → U.S. SCHOOLCHILDREN* · SHORTWAVE",
+      "places": [
+        "london",
+        "usa"
+      ],
+      "path": "M450 90 Q333 56 205 122",
+      "type": "contact",
+      "text": "1939 年 4 月，茨威格在英国为美国儿童录制广播演讲，通过短波直播。它是本原型目前能够准确标注的一条跨洋公共传播线；美国受众没有具体城市，因此用国家级锚点表示。",
+      "source": "SZD 生平年表 · SZDBIO.83",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.83"
+    },
+    {
+      "id": "war1939",
+      "period": "1939 · 第二次世界大战开始",
+      "title": "战争爆发之年，安家于巴斯",
+      "route": "BATH · SEPTEMBER 1939",
+      "places": [
+        "bath"
+      ],
+      "path": "",
+      "type": "war",
+      "text": "1939 年 9 月 1 日，第二次世界大战开始；同月，茨威格与 Lotte 在巴斯结婚并购入 Rosemount House。这里并置两个同一时期的年表事件，展示战争年代的生活背景，不暗示购房由战争事件直接造成。",
+      "source": "SZD 生平年表 · SZDBIO.84—.86",
+      "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.84"
+    },
+    {
+      "id": "leave1940",
+      "period": "1940 · 离开欧洲",
+      "title": "巴黎演讲，然后从利物浦启航",
+      "route": "PARIS → LIVERPOOL → NEW YORK",
+      "places": [
+        "paris",
+        "liverpool",
+        "newyork"
+      ],
+      "path": "M446 95 Q348 74 265 119",
+      "type": "displacement",
+      "text": "1940 年 4 月，茨威格在巴黎进行研究并演讲；6 月底至 7 月初，他和 Lotte 从利物浦乘 Scythia 号前往纽约，离开欧洲。地图把巴黎活动和跨洋离开串成一段旅程，航线仅作示意。",
       "source": "SZD 生平年表 · SZDBIO.89—.92",
       "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"
     }

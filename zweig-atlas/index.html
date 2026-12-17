@@ -3,31 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="一份关于茨威格、流亡、记忆与欧洲地理的数字人文叙事实验。">
+  <meta name="description" content="一份沿着茨威格的旅行、友谊、战事与流亡展开的数字人文叙事实验。">
   <meta name="page-type" content="editorial">
+  <link rel="icon" href="data:,">
   <title>昨日世界的地图｜茨威格旅行与流亡图志</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
   <a class="skip" href="#journey">跳转到旅程</a>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="昨日世界的地图首页"><span class="brand-mark">Z.</span><span>茨威格旅行与流亡图志</span></a>
-    <nav aria-label="主导航"><a href="#journey">旅程</a><a href="#method">关于本图志</a><a href="#sources">史料来源</a></nav>
+    <nav aria-label="主导航"><a href="#travels">旅程</a><a href="#method">关于本图志</a><a href="#sources">史料来源</a></nav>
     <span class="edition">数字人文原型 <i>01 / 04</i></span>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> 1881 — 1940 &nbsp; / &nbsp; 欧洲</p>
+        <p class="eyebrow"><span class="live-dot"></span> 1881 — 1942 &nbsp; / &nbsp; EUROPE → WORLD</p>
         <h1 id="hero-title">昨日世界<br><em>的地图</em></h1>
-        <p class="dek">一张沿着茨威格的生活与流亡展开的欧洲地图。它从维也纳出发，穿过萨尔茨堡，抵达伦敦与巴斯，追问故乡如何变成记忆。</p>
+        <p class="dek">从维也纳、柏林与巴黎的青年岁月，到印度远行、俄国之旅和流亡中的跨洋航路，追踪茨威格怎样在移动中经验旧欧洲的消逝。</p>
         <a class="hero-link" href="#journey">循着路线继续 <span>↓</span></a>
       </div>
-      <div class="hero-art" aria-label="欧洲地图上的茨威格流亡路线示意图" role="img">
+      <div class="hero-art" aria-label="茨威格四个欧洲居住阶段路线示意图" role="img">
         <div class="map-heading"><span>THE WORLD OF YESTERDAY</span><span>01—04 · EUROPEAN RESIDENCES</span></div>
         <svg class="europe-map" viewBox="0 0 700 510" aria-hidden="true">
           <defs>
@@ -47,7 +49,7 @@
         </svg>
         <div class="map-footer"><span>48°12′N&nbsp; 16°22′E</span><span>LAND BECOMES MEMORY</span><span>EUROPE · 4 RESIDENCES</span></div>
       </div>
-      <div class="hero-index">A CARTOGRAPHY OF EXILE <span>EST. 1881</span></div>
+      <div class="hero-index">A CARTOGRAPHY OF A LIFE <span>EST. 1881</span></div>
     </section>
 
     <section class="journey section-wrap" id="journey" aria-labelledby="journey-title">
@@ -69,22 +71,38 @@
       <div class="journey-footer"><span>01 — 04</span><span>由一生经过的地点，重新阅读一部回忆录</span><a href="#method">阅读方法说明 <b>↓</b></a></div>
     </section>
 
+    <section class="three-d section-wrap" id="scene3d" aria-labelledby="scene3d-title">
+      <div class="section-head"><div><p class="eyebrow dark">A WALK THROUGH FOUR PLACES</p><h2 id="scene3d-title">走进一座<br><em>被记住的城</em></h2></div><p class="section-intro">选择城市，转动视角，看看风景如何成为生活的一部分。建筑以城市典型风貌做三维气氛重建，不对应茨威格住所的精确形制。</p></div>
+      <div class="three-layout">
+        <div class="three-frame">
+          <canvas id="city-canvas" aria-label="可旋转的欧洲城市风貌三维示意场景"></canvas>
+          <div class="three-overlay"><span id="scene3d-place">WIEN / 维也纳</span><span>拖动旋转 · 滚轮缩放</span></div>
+          <button class="rotate-toggle" id="rotate-toggle" type="button" aria-pressed="false">开启缓慢环视</button>
+          <div class="three-fallback" id="scene3d-fallback"><p>正在构筑城市空间…</p><span>如果三维场景无法载入，仍可在上方城市故事中浏览原创插画。</span></div>
+          <span class="three-credit">INTERPRETIVE 3D RECONSTRUCTION · NOT A PHOTOGRAMMETRIC MODEL</span>
+        </div>
+        <div class="three-side"><p class="eyebrow dark">CHOOSE A CITY</p><div class="scene-buttons" role="group" aria-label="选择三维城市场景"><button class="scene-button active" data-scene="vienna"><span>01</span><b>维也纳</b><small>环城大道 · 世纪末</small></button><button class="scene-button" data-scene="salzburg"><span>02</span><b>萨尔茨堡</b><small>卡普齐纳山 · 山城</small></button><button class="scene-button" data-scene="london"><span>03</span><b>伦敦</b><small>砖石街区 · 流亡起点</small></button><button class="scene-button" data-scene="bath"><span>04</span><b>巴斯</b><small>乔治亚式新月楼 · 最后一站</small></button></div><p class="scene3d-note">三维场景是根据城市建筑类型、地形与气候印象制作的解释性重构，帮助观看者形成空间感。它没有复刻历史街区、房屋尺寸或某一年的城市全貌。</p></div>
+      </div>
+    </section>
+
     <section class="world-travel" id="travels" aria-labelledby="travel-title">
       <div class="travel-inner">
-        <div class="section-head travel-heading"><div><p class="eyebrow dark">BEYOND EXILE / 1900 — 1940</p><h2 id="travel-title">从大学教室，<br>走向世界地图</h2></div><p class="section-intro">求学、会友、讲学、看展，也在世界急变中迁徙。旅行不只是流亡的序章：它让茨威格的欧洲经验不断与更远的地方相遇。</p></div>
+        <div class="section-head travel-heading"><div><p class="eyebrow dark">A LIFE IN MOTION / 1900 — 1940</p><h2 id="travel-title">从大学教室，<br>走向世界地图</h2></div><p class="section-intro">求学、会友、讲学、看展，也在世界急变中迁徙。旅行不只是流亡的序章：它让茨威格的欧洲经验不断与更远的地方相遇。</p></div>
         <div class="travel-layout">
           <div class="world-map-shell">
-            <div class="world-map-head"><span>SELECT A JOURNEY</span><span id="journey-count">01 / 10</span></div>
+            <div class="world-map-head"><span>SELECT A JOURNEY OR HISTORICAL EVENT</span><span id="journey-count">01 / 06</span></div>
             <svg class="world-map" viewBox="0 0 900 390" role="img" aria-label="茨威格主要旅行地点的示意世界地图">
               <defs><pattern id="worldgrid" width="45" height="30" patternUnits="userSpaceOnUse"><path d="M45 0H0V30" fill="none" stroke="#738b83" stroke-opacity=".2" stroke-width=".6"/></pattern></defs>
               <rect width="900" height="390" fill="#dce4de"/><rect width="900" height="390" fill="url(#worldgrid)"/>
               <image href="assets/world-land.svg" x="0" y="0" width="900" height="390" aria-hidden="true"/>
               <path class="map-route" id="active-route" d="M493 87 Q472 82 447 108"/>
               <g class="travel-point" data-place="vienna" transform="translate(491 99)"><circle r="4"/><text x="9" y="-6">WIEN</text></g>
+              <g class="travel-point" data-place="salzburg" transform="translate(483 100)"><circle r="4"/><text x="-53" y="-12">SALZBURG</text></g>
               <g class="travel-point" data-place="berlin" transform="translate(484 88)"><circle r="4"/><text x="9" y="-7">BERLIN</text></g>
               <g class="travel-point" data-place="brussels" transform="translate(450 96)"><circle r="4"/><text x="-38" y="-8">BRUSSELS</text></g>
               <g class="travel-point" data-place="paris" transform="translate(453 87)"><circle r="4"/><text x="-29" y="-6">PARIS</text></g>
               <g class="travel-point" data-place="london" transform="translate(450 90)"><circle r="4"/><text x="-35" y="15">LONDON</text></g>
+              <g class="travel-point" data-place="bath" transform="translate(444 91)"><circle r="4"/><text x="-28" y="25">BATH</text></g>
               <g class="travel-point" data-place="oxford" transform="translate(449 92)"><circle r="4"/><text x="-34" y="25">OXFORD</text></g>
               <g class="travel-point" data-place="york" transform="translate(454 82)"><circle r="4"/><text x="5" y="-4">YORK</text></g>
               <g class="travel-point" data-place="oban" transform="translate(437 77)"><circle r="4"/><text x="-26" y="-8">OBAN</text></g>
@@ -103,6 +121,11 @@
               <g class="travel-point" data-place="weimar" transform="translate(478 92)"><circle r="4"/><text x="8" y="17">WEIMAR</text></g>
               <g class="travel-point" data-place="nice" transform="translate(468 111)"><circle r="4"/><text x="-29" y="17">NICE</text></g>
               <g class="travel-point" data-place="russia" transform="translate(544 79)"><circle r="4"/><text x="8" y="-7">RUSSIA*</text></g>
+              <g class="travel-point" data-place="galicia" transform="translate(510 94)"><circle r="4"/><text x="8" y="-7">GALICIA*</text></g>
+              <g class="travel-point" data-place="sarajevo" transform="translate(496 111)"><circle r="4"/><text x="-51" y="14">SARAJEVO</text></g>
+              <g class="travel-point" data-place="belgrade" transform="translate(501 108)"><circle r="4"/><text x="8" y="18">SERBIA*</text></g>
+              <g class="travel-point" data-place="usa" transform="translate(205 122)"><circle r="4"/><text x="-19" y="15">U.S.*</text></g>
+              <g class="travel-point" data-place="liverpool" transform="translate(443 85)"><circle r="4"/><text x="-39" y="-8">LIVERPOOL</text></g>
               <g class="travel-point" data-place="lisbon" transform="translate(427 125)"><circle r="4"/><text x="-34" y="15">LISBON</text></g>
               <g class="travel-point" data-place="vigo" transform="translate(428 115)"><circle r="4"/><text x="-25" y="-8">VIGO</text></g>
               <g class="travel-point" data-place="rio" transform="translate(342 290)"><circle r="4"/><text x="8" y="4">RIO</text></g>
@@ -118,8 +141,10 @@
             <div class="trip-tabs" role="tablist" aria-label="选择茨威格的旅行阶段">
               <button class="trip-tab active" data-trip="studies" role="tab" aria-selected="true">求学与初游 <small>1900—1911</small></button>
               <button class="trip-tab" data-trip="encounters" role="tab" aria-selected="false">会友与讲学 <small>1917—1933</small></button>
-              <button class="trip-tab" data-trip="exile" role="tab" aria-selected="false">流亡途中的返欧 <small>1934—1940</small></button>
+              <button class="trip-tab" data-trip="exile" role="tab" aria-selected="false">流亡与返欧 <small>1934—1940</small></button>
+              <button class="trip-tab" data-trip="history" role="tab" aria-selected="false">通信与战事 <small>1902—1940</small></button>
             </div>
+            <div class="event-playbar"><button id="event-play" type="button" aria-pressed="false">▶ 播放时间层</button><label for="event-slider">年代</label><input id="event-slider" type="range" min="0" max="5" value="0" aria-label="拖动选择此阶段中的事件"><span id="event-year">1902</span></div>
             <div class="trip-events" id="trip-events" role="tabpanel"></div>
             <article class="trip-detail" id="trip-detail" aria-live="polite" aria-atomic="true"></article>
           </div>
@@ -131,24 +156,406 @@
 
     <script id="travel-data" type="application/json">
       [
-        {"id":"berlin","period":"1902 · 求学","title":"从维也纳到柏林","route":"WIEN → BERLIN","places":["vienna","berlin"],"path":"M491 92 L499 88","text":"1900 年在维也纳大学注册学习哲学与文学史；1902 年赴柏林继续第四学期。求学让他的地理经验从帝国首都开始伸向德语文化圈。","source":"SZD 生平年表 · SZDBIO.6 / SZDBIO.9","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.9"},
-        {"id":"paris1902","period":"1902 · 初游","title":"布鲁塞尔，然后巴黎","route":"BRUSSELS → PARIS","places":["brussels","paris"],"path":"M450 108 L453 118","text":"1902 年 8 月，茨威格在布鲁塞尔初次遇见比利时诗人埃米尔·维尔哈伦，随后前往巴黎。这是青年时期跨越语言与文学圈的早期旅行。","source":"SZD 生平年表 · SZDBIO.10","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.10"},
-        {"id":"britain1906","period":"1906 · 游学","title":"伦敦、牛津、约克与苏格兰","route":"LIÈGE → BRUSSELS → LONDON → OBAN","places":["liege","brussels","london","oxford","york","oban","berlin"],"path":"M457 106 L450 108 L447 105 L449 110 L455 97 L438 80 L499 88","text":"1906 年 4 至 8 月的旅程包括伦敦、牛津、约克与苏格兰奥班；去程经列日、布鲁塞尔，返程经柏林。地图把年表列出的停留串起，不能视作逐日行车路线。","source":"SZD 生平年表 · SZDBIO.14","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.14"},
-        {"id":"asia1908","period":"1908–1909 · 海路远行","title":"经印度、缅甸，抵达锡兰","route":"TRIESTE → INDIA → BURMA → CEYLON → ITALY → PARIS","places":["trieste","india","burma","ceylon","italy","paris"],"path":"M504 126 L622 155 L673 174 L654 203 L490 143 L453 118","text":"年表记载，1908 年 12 月初从的里雅斯特出发，前往印度、缅甸（今缅甸）与锡兰（今斯里兰卡）；返程乘 Lützow 号经意大利回法国，并在巴黎停留。当前记录到国家和地区层级，没有补造停靠港口。","source":"SZD 生平年表 · SZDBIO.19（日期：1908-12 至 1909-03）","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.19"},
-        {"id":"rolland1911","period":"1911 · 相遇","title":"在巴黎遇见罗曼·罗兰","route":"PARIS · 20—21 FEBRUARY","places":["paris"],"path":"M447 107 L453 118","text":"1911 年 2 月，茨威格在巴黎首次会见罗曼·罗兰。此后两人保持通信与思想往来；这次相遇让地图上的城市节点连接到跨国知识与友谊网络。","source":"SZD 生平年表 · SZDBIO.20","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.20"},
-        {"id":"americas1911","period":"1911 · 海外旅程","title":"从瑟堡横渡大西洋","route":"CHERBOURG → NEW YORK → CARIBBEAN → PANAMA","places":["cherbourg","newyork","caribbean","panama"],"path":"M451 115 Q340 53 237 112 L270 194 L279 218","text":"1911 年 2 至 4 月，茨威格从瑟堡乘船前往纽约，随后访问北美城市、加拿大、加勒比地区与巴拿马。这里用概略路线呈现行程方向，不代表船舶的精确航线。","source":"SZD 生平年表 · SZDBIO.22","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.22"},
-        {"id":"zurich1917","period":"1917–1919 · 瑞士","title":"苏黎世与瑞士岁月","route":"ZURICH · SWITZERLAND","places":["zurich"],"path":"M491 92 L475 112","text":"1917 年，茨威格与 Friderike 前往苏黎世；随后在瑞士从事记者工作，直至 1919 年。这段经历发生在战争期间，也使中立国瑞士成为他观察欧洲的一个位置。","source":"SZD 生平年表 · SZDBIO.34","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.34"},
-        {"id":"italy1921","period":"1921 · 旅行","title":"与 Friderike 同游意大利","route":"ITALY · SPRING 1921","places":["italy"],"path":"M491 92 L490 143","text":"1921 年春，茨威格与 Friderike 在意大利旅行。年表记录了行程日期与旅伴，但未在这条概述中列出所有停靠城市，因此地图只标示国家范围。","source":"SZD 生平年表 · SZDBIO.42","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.42"},
-        {"id":"paris1922","period":"1922 · 旅行","title":"再访巴黎","route":"PARIS · SPRING 1922","places":["paris"],"path":"M491 92 L453 118","text":"1922 年 3 月，茨威格再次访问巴黎。对他而言，巴黎既是旅行目的地，也是一处能够与欧洲文学同行相遇的文化空间。后一层解释属于研究线索，仍需结合日记、书信或作品文本展开。","source":"SZD 生平年表 · SZDBIO.43","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.43"},
-        {"id":"germany1925","period":"1925 · 会友与纪念地","title":"与罗曼·罗兰相会于德国","route":"LEIPZIG → WEIMAR → DRESDEN → SALZBURG","places":["leipzig","weimar","berlin","salzburg"],"path":"M504 91 L510 94 L499 88 L491 92","text":"1925 年 6 月，茨威格经慕尼黑前往莱比锡，在德国亨德尔音乐节与罗曼·罗兰相会；两人随后同去魏玛，参访尼采档案馆，再经德累斯顿、维也纳返萨尔茨堡。","source":"SZD 生平年表 · SZDBIO.46","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.46"},
-        {"id":"russia1928","period":"1928 · 苏联","title":"托尔斯泰诞辰百年纪念之行","route":"RUSSIA · 7—20 SEPTEMBER","places":["russia"],"path":"","text":"1928 年 9 月，茨威格赴苏联参加列夫·托尔斯泰诞辰一百周年纪念活动，并把旅途印象记入笔记。SZD 年表此条没有给出更细的城市路线。","source":"SZD 生平年表 · SZDBIO.53","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.53"},
-        {"id":"london1933","period":"1933 · 访问与返程","title":"伦敦开工，经巴黎返回","route":"LONDON → PARIS → SALZBURG","places":["london","paris"],"path":"M447 105 L453 118 L491 92","text":"1933 年秋，茨威格访问伦敦并开始写作《玛丽·斯图亚特》，返程经过巴黎。欧洲旅行此时已在政治局势中显出新的不安。","source":"SZD 生平年表 · SZDBIO.64","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.64"},
-        {"id":"america1935","period":"1935 · 流亡中的往返","title":"从尼斯驶往纽约","route":"NICE → NEW YORK → LONDON","places":["nice","newyork","london"],"path":"M475 130 Q350 63 237 112 L447 105","text":"1935 年 1 月，茨威格从尼斯乘船前往纽约，数次会见美国出版人 Ben Huebsch；返程的 Manhattan 号于 2 月抵达伦敦。出版网络、跨洋交通与流亡生活在这段旅程中交汇。","source":"SZD 生平年表 · SZDBIO.68","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.68"},
-        {"id":"southamerica1936","period":"1936 · 南美洲","title":"里约、彼得罗波利斯与布宜诺斯艾利斯","route":"SOUTHAMPTON → VIGO → LISBON → RIO → BUENOS AIRES","places":["southampton","vigo","lisbon","rio","buenos-aires"],"path":"M445 109 L430 145 L422 155 L312 259 L292 309","text":"1936 年的航程从英国出发，途经维戈、里斯本抵达里约；茨威格还前往彼得罗波利斯，并继续到布宜诺斯艾利斯参加国际笔会大会，之后返回英国。彼得罗波利斯是巴西境内的地点，未在这张小比例尺图上单独定位。","source":"SZD 生平年表 · SZDBIO.73","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.73"},
-        {"id":"last-austria1937","period":"1937 · 最后一次返乡","title":"布拉格、维也纳与告别母亲","route":"LONDON → PRAGUE → VIENNA → ZURICH","places":["london","prague","vienna","zurich"],"path":"M447 105 L506 100 L491 92 L475 112","text":"1937 年 11 月，茨威格从伦敦飞往布拉格，再前往维也纳探望母亲 Ida。这是他最后一次访问奥地利；随后经苏黎世返回伦敦。","source":"SZD 生平年表 · SZDBIO.76","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.76"},
-        {"id":"northamerica1938","period":"1938–1939 · 讲学之旅","title":"一场横跨美国与加拿大的巡讲","route":"SOUTHAMPTON → NORTH AMERICA → SOUTHAMPTON","places":["southampton","newyork","toronto"],"path":"M445 109 Q340 51 237 112 L219 99 L445 109","text":"1938 年 12 月至 1939 年 3 月，茨威格与 Lotte Altmann 从南安普敦出发，进行美国与加拿大巡讲，行程覆盖多座城市，随后返回英国。地图只选取起点、纽约和多伦多作为可读锚点。","source":"SZD 生平年表 · SZDBIO.82","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.82"},
-        {"id":"paris1940","period":"1940 · 最后一次返欧","title":"在巴黎的研究与演讲","route":"PARIS · APRIL 1940","places":["paris"],"path":"M447 105 L453 118","text":"1940 年 4 月，茨威格前往巴黎进行研究与演讲，并在 Radio Paris 发言、于 Théâtre Marigny 演讲。6 月，他和 Lotte 从利物浦乘船离开欧洲。巴黎之行因此成为他离开欧洲前的最后一段短暂返欧旅程。","source":"SZD 生平年表 · SZDBIO.89—.92","url":"https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"}
-      ]
+  {
+    "id": "berlin",
+    "period": "1902 · 求学",
+    "title": "从维也纳到柏林",
+    "route": "WIEN → BERLIN",
+    "places": [
+      "vienna",
+      "berlin"
+    ],
+    "path": "M491 92 L499 88",
+    "text": "1900 年在维也纳大学注册学习哲学与文学史；1902 年赴柏林继续第四学期。求学让他的地理经验从帝国首都开始伸向德语文化圈。",
+    "source": "SZD 生平年表 · SZDBIO.6 / SZDBIO.9",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.9"
+  },
+  {
+    "id": "paris1902",
+    "period": "1902 · 初游",
+    "title": "布鲁塞尔，然后巴黎",
+    "route": "BRUSSELS → PARIS",
+    "places": [
+      "brussels",
+      "paris"
+    ],
+    "path": "M450 108 L453 118",
+    "text": "1902 年 8 月，茨威格在布鲁塞尔初次遇见比利时诗人埃米尔·维尔哈伦，随后前往巴黎。这是青年时期跨越语言与文学圈的早期旅行。",
+    "source": "SZD 生平年表 · SZDBIO.10",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.10"
+  },
+  {
+    "id": "britain1906",
+    "period": "1906 · 游学",
+    "title": "伦敦、牛津、约克与苏格兰",
+    "route": "LIÈGE → BRUSSELS → LONDON → OBAN",
+    "places": [
+      "liege",
+      "brussels",
+      "london",
+      "oxford",
+      "york",
+      "oban",
+      "berlin"
+    ],
+    "path": "M457 106 L450 108 L447 105 L449 110 L455 97 L438 80 L499 88",
+    "text": "1906 年 4 至 8 月的旅程包括伦敦、牛津、约克与苏格兰奥班；去程经列日、布鲁塞尔，返程经柏林。地图把年表列出的停留串起，不能视作逐日行车路线。",
+    "source": "SZD 生平年表 · SZDBIO.14",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.14"
+  },
+  {
+    "id": "asia1908",
+    "period": "1908–1909 · 海路远行",
+    "title": "经印度、缅甸，抵达锡兰",
+    "route": "TRIESTE → INDIA → BURMA → CEYLON → ITALY → PARIS",
+    "places": [
+      "trieste",
+      "india",
+      "burma",
+      "ceylon",
+      "italy",
+      "paris"
+    ],
+    "path": "M504 126 L622 155 L673 174 L654 203 L490 143 L453 118",
+    "text": "年表记载，1908 年 12 月初从的里雅斯特出发，前往印度、缅甸（今缅甸）与锡兰（今斯里兰卡）；返程乘 Lützow 号经意大利回法国，并在巴黎停留。当前记录到国家和地区层级，没有补造停靠港口。",
+    "source": "SZD 生平年表 · SZDBIO.19（日期：1908-12 至 1909-03）",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.19"
+  },
+  {
+    "id": "rolland1911",
+    "period": "1911 · 相遇",
+    "title": "在巴黎遇见罗曼·罗兰",
+    "route": "PARIS · 20—21 FEBRUARY",
+    "places": [
+      "paris"
+    ],
+    "path": "M447 107 L453 118",
+    "text": "1911 年 2 月，茨威格在巴黎首次会见罗曼·罗兰。此后两人保持通信与思想往来；这次相遇让地图上的城市节点连接到跨国知识与友谊网络。",
+    "source": "SZD 生平年表 · SZDBIO.20",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.20"
+  },
+  {
+    "id": "americas1911",
+    "period": "1911 · 海外旅程",
+    "title": "从瑟堡横渡大西洋",
+    "route": "CHERBOURG → NEW YORK → CARIBBEAN → PANAMA",
+    "places": [
+      "cherbourg",
+      "newyork",
+      "caribbean",
+      "panama"
+    ],
+    "path": "M451 115 Q340 53 237 112 L270 194 L279 218",
+    "text": "1911 年 2 至 4 月，茨威格从瑟堡乘船前往纽约，随后访问北美城市、加拿大、加勒比地区与巴拿马。这里用概略路线呈现行程方向，不代表船舶的精确航线。",
+    "source": "SZD 生平年表 · SZDBIO.22",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.22"
+  },
+  {
+    "id": "zurich1917",
+    "period": "1917–1919 · 瑞士",
+    "title": "苏黎世与瑞士岁月",
+    "route": "ZURICH · SWITZERLAND",
+    "places": [
+      "zurich"
+    ],
+    "path": "M491 92 L475 112",
+    "text": "1917 年，茨威格与 Friderike 前往苏黎世；随后在瑞士从事记者工作，直至 1919 年。这段经历发生在战争期间，也使中立国瑞士成为他观察欧洲的一个位置。",
+    "source": "SZD 生平年表 · SZDBIO.34",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.34"
+  },
+  {
+    "id": "italy1921",
+    "period": "1921 · 旅行",
+    "title": "与 Friderike 同游意大利",
+    "route": "ITALY · SPRING 1921",
+    "places": [
+      "italy"
+    ],
+    "path": "M491 92 L490 143",
+    "text": "1921 年春，茨威格与 Friderike 在意大利旅行。年表记录了行程日期与旅伴，但未在这条概述中列出所有停靠城市，因此地图只标示国家范围。",
+    "source": "SZD 生平年表 · SZDBIO.42",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.42"
+  },
+  {
+    "id": "paris1922",
+    "period": "1922 · 旅行",
+    "title": "再访巴黎",
+    "route": "PARIS · SPRING 1922",
+    "places": [
+      "paris"
+    ],
+    "path": "M491 92 L453 118",
+    "text": "1922 年 3 月，茨威格再次访问巴黎。对他而言，巴黎既是旅行目的地，也是一处能够与欧洲文学同行相遇的文化空间。后一层解释属于研究线索，仍需结合日记、书信或作品文本展开。",
+    "source": "SZD 生平年表 · SZDBIO.43",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.43"
+  },
+  {
+    "id": "germany1925",
+    "period": "1925 · 会友与纪念地",
+    "title": "与罗曼·罗兰相会于德国",
+    "route": "LEIPZIG → WEIMAR → DRESDEN → SALZBURG",
+    "places": [
+      "leipzig",
+      "weimar",
+      "berlin",
+      "salzburg"
+    ],
+    "path": "M504 91 L510 94 L499 88 L491 92",
+    "text": "1925 年 6 月，茨威格经慕尼黑前往莱比锡，在德国亨德尔音乐节与罗曼·罗兰相会；两人随后同去魏玛，参访尼采档案馆，再经德累斯顿、维也纳返萨尔茨堡。",
+    "source": "SZD 生平年表 · SZDBIO.46",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.46"
+  },
+  {
+    "id": "russia1928",
+    "period": "1928 · 苏联",
+    "title": "托尔斯泰诞辰百年纪念之行",
+    "route": "RUSSIA · 7—20 SEPTEMBER",
+    "places": [
+      "russia"
+    ],
+    "path": "",
+    "text": "1928 年 9 月，茨威格赴苏联参加列夫·托尔斯泰诞辰一百周年纪念活动，并把旅途印象记入笔记。SZD 年表此条没有给出更细的城市路线。",
+    "source": "SZD 生平年表 · SZDBIO.53",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.53"
+  },
+  {
+    "id": "london1933",
+    "period": "1933 · 访问与返程",
+    "title": "伦敦开工，经巴黎返回",
+    "route": "LONDON → PARIS → SALZBURG",
+    "places": [
+      "london",
+      "paris"
+    ],
+    "path": "M447 105 L453 118 L491 92",
+    "text": "1933 年秋，茨威格访问伦敦并开始写作《玛丽·斯图亚特》，返程经过巴黎。欧洲旅行此时已在政治局势中显出新的不安。",
+    "source": "SZD 生平年表 · SZDBIO.64",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.64"
+  },
+  {
+    "id": "america1935",
+    "period": "1935 · 流亡中的往返",
+    "title": "从尼斯驶往纽约",
+    "route": "NICE → NEW YORK → LONDON",
+    "places": [
+      "nice",
+      "newyork",
+      "london"
+    ],
+    "path": "M475 130 Q350 63 237 112 L447 105",
+    "text": "1935 年 1 月，茨威格从尼斯乘船前往纽约，数次会见美国出版人 Ben Huebsch；返程的 Manhattan 号于 2 月抵达伦敦。出版网络、跨洋交通与流亡生活在这段旅程中交汇。",
+    "source": "SZD 生平年表 · SZDBIO.68",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.68"
+  },
+  {
+    "id": "southamerica1936",
+    "period": "1936 · 南美洲",
+    "title": "里约、彼得罗波利斯与布宜诺斯艾利斯",
+    "route": "SOUTHAMPTON → VIGO → LISBON → RIO → BUENOS AIRES",
+    "places": [
+      "southampton",
+      "vigo",
+      "lisbon",
+      "rio",
+      "buenos-aires"
+    ],
+    "path": "M445 109 L430 145 L422 155 L312 259 L292 309",
+    "text": "1936 年的航程从英国出发，途经维戈、里斯本抵达里约；茨威格还前往彼得罗波利斯，并继续到布宜诺斯艾利斯参加国际笔会大会，之后返回英国。彼得罗波利斯是巴西境内的地点，未在这张小比例尺图上单独定位。",
+    "source": "SZD 生平年表 · SZDBIO.73",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.73"
+  },
+  {
+    "id": "last-austria1937",
+    "period": "1937 · 最后一次返乡",
+    "title": "布拉格、维也纳与告别母亲",
+    "route": "LONDON → PRAGUE → VIENNA → ZURICH",
+    "places": [
+      "london",
+      "prague",
+      "vienna",
+      "zurich"
+    ],
+    "path": "M447 105 L506 100 L491 92 L475 112",
+    "text": "1937 年 11 月，茨威格从伦敦飞往布拉格，再前往维也纳探望母亲 Ida。这是他最后一次访问奥地利；随后经苏黎世返回伦敦。",
+    "source": "SZD 生平年表 · SZDBIO.76",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.76"
+  },
+  {
+    "id": "northamerica1938",
+    "period": "1938–1939 · 讲学之旅",
+    "title": "一场横跨美国与加拿大的巡讲",
+    "route": "SOUTHAMPTON → NORTH AMERICA → SOUTHAMPTON",
+    "places": [
+      "southampton",
+      "newyork",
+      "toronto"
+    ],
+    "path": "M445 109 Q340 51 237 112 L219 99 L445 109",
+    "text": "1938 年 12 月至 1939 年 3 月，茨威格与 Lotte Altmann 从南安普敦出发，进行美国与加拿大巡讲，行程覆盖多座城市，随后返回英国。地图只选取起点、纽约和多伦多作为可读锚点。",
+    "source": "SZD 生平年表 · SZDBIO.82",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.82"
+  },
+  {
+    "id": "paris1940",
+    "period": "1940 · 最后一次返欧",
+    "title": "在巴黎的研究与演讲",
+    "route": "PARIS · APRIL 1940",
+    "places": [
+      "paris"
+    ],
+    "path": "M447 105 L453 118",
+    "text": "1940 年 4 月，茨威格前往巴黎进行研究与演讲，并在 Radio Paris 发言、于 Théâtre Marigny 演讲。6 月，他和 Lotte 从利物浦乘船离开欧洲。巴黎之行因此成为他离开欧洲前的最后一段短暂返欧旅程。",
+    "source": "SZD 生平年表 · SZDBIO.89—.92",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"
+  },
+  {
+    "id": "contact-verhaeren",
+    "period": "1902 · 文学相遇",
+    "title": "在布鲁塞尔遇见维尔哈伦",
+    "route": "BRUSSELS → PARIS · MEETING / JOURNEY",
+    "places": [
+      "brussels",
+      "paris"
+    ],
+    "path": "M450 96 L453 87",
+    "type": "contact",
+    "text": "1902 年 8 月，茨威格在布鲁塞尔首次遇见比利时诗人埃米尔·维尔哈伦，之后前往巴黎。这里动画连接的是年表明确记载的相遇地点与随后旅行，不代表信件的传递线路。",
+    "source": "SZD 生平年表 · SZDBIO.10",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.10"
+  },
+  {
+    "id": "war1914",
+    "period": "1914 · 第一次世界大战开始",
+    "title": "从萨拉热窝危机到维也纳军务",
+    "route": "SARAJEVO · VIENNA · SERBIA · HISTORICAL CONFLICT CONTEXT",
+    "places": [
+      "sarajevo",
+      "vienna",
+      "belgrade"
+    ],
+    "path": "M491 99 L501 108",
+    "type": "war",
+    "text": "1914 年 6 月萨拉热窝刺杀事件后，奥匈帝国于 7 月 28 日向塞尔维亚宣战。茨威格 7 月 30 日从比利时乘火车回到维也纳，12 月开始在陆军档案馆服役。地图连线表示政治冲突的地理背景，不是军队行进或战役路线。",
+    "source": "SZD 生平年表 · SZDBIO.26 / .28—.30",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.28"
+  },
+  {
+    "id": "war1915",
+    "period": "1915 · 加利西亚战区",
+    "title": "前往加利西亚战场",
+    "route": "VIENNA → GALICIAN THEATRE OF WAR*",
+    "places": [
+      "vienna",
+      "galicia"
+    ],
+    "path": "M491 99 L510 94",
+    "type": "war",
+    "text": "1915 年 7 月，茨威格受派前往加利西亚战区。这是生平年表记载的战地行程；由于条目只给出广阔战区名称，地图使用区域锚点，不标注具体战场或部队行动。",
+    "source": "SZD 生平年表 · SZDBIO.31",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.31"
+  },
+  {
+    "id": "war1918",
+    "period": "1918 · 停战",
+    "title": "战争停下之后",
+    "route": "11 NOVEMBER 1918 · ARMISTICE",
+    "places": [],
+    "path": "",
+    "type": "war",
+    "text": "1918 年 11 月 11 日，交战各方停战。茨威格此时身在瑞士；他的戏剧《耶利米》于次年 2 月在苏黎世首演。战争结束并未让旧欧洲原样归来。",
+    "source": "SZD 生平年表 · SZDBIO.35—.36",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.36"
+  },
+  {
+    "id": "contact-rolland",
+    "period": "1911 · 巴黎相遇",
+    "title": "在巴黎遇见罗曼·罗兰",
+    "route": "PARIS · FIRST MEETING",
+    "places": [
+      "paris"
+    ],
+    "path": "",
+    "type": "contact",
+    "text": "1911 年 2 月，茨威格在巴黎首次会见罗曼·罗兰；1925 年两人又在德国相见并一同前往魏玛。年表支持的是相遇和同行关系，本图志没有据此推算通信频率或信件数量。",
+    "source": "SZD 生平年表 · SZDBIO.20 / .46",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.20"
+  },
+  {
+    "id": "move1934",
+    "period": "1934 · 被迫离开萨尔茨堡",
+    "title": "搜查之后，迁居伦敦",
+    "route": "SALZBURG → LONDON · FORCED MOVE",
+    "places": [
+      "salzburg",
+      "london"
+    ],
+    "path": "M483 100 L450 90",
+    "type": "displacement",
+    "text": "1934 年 2 月，警方搜查茨威格位于卡普齐纳山的别墅。茨威格随后退出萨尔茨堡户籍，迁往伦敦并在 Portland Place 租住公寓。年表将政治压力、居所与迁居连在同一条记录中。",
+    "source": "SZD 生平年表 · SZDBIO.65",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.65"
+  },
+  {
+    "id": "annexation1938",
+    "period": "1938 · 德奥合并与禁书",
+    "title": "奥地利被吞并，作品遭焚毁",
+    "route": "AUSTRIA · ANNEXATION / BOOK BURNING",
+    "places": [
+      "vienna",
+      "salzburg"
+    ],
+    "path": "",
+    "type": "war",
+    "text": "1938 年 3 月，德军进入奥地利并宣布吞并。4 月，萨尔茨堡发生奥地利唯一一次公开焚书，茨威格的作品在被毁书目之中。地图标出年表所记的奥地利地点，不绘制未经材料支持的部队行进线。",
+    "source": "SZD 生平年表 · SZDBIO.77—.78",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.77"
+  },
+  {
+    "id": "broadcast1939",
+    "period": "1939 · 短波广播",
+    "title": "从伦敦向美国儿童广播",
+    "route": "LONDON → U.S. SCHOOLCHILDREN* · SHORTWAVE",
+    "places": [
+      "london",
+      "usa"
+    ],
+    "path": "M450 90 Q333 56 205 122",
+    "type": "contact",
+    "text": "1939 年 4 月，茨威格在英国为美国儿童录制广播演讲，通过短波直播。它是本原型目前能够准确标注的一条跨洋公共传播线；美国受众没有具体城市，因此用国家级锚点表示。",
+    "source": "SZD 生平年表 · SZDBIO.83",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.83"
+  },
+  {
+    "id": "war1939",
+    "period": "1939 · 第二次世界大战开始",
+    "title": "战争爆发之年，安家于巴斯",
+    "route": "BATH · SEPTEMBER 1939",
+    "places": [
+      "bath"
+    ],
+    "path": "",
+    "type": "war",
+    "text": "1939 年 9 月 1 日，第二次世界大战开始；同月，茨威格与 Lotte 在巴斯结婚并购入 Rosemount House。这里并置两个同一时期的年表事件，展示战争年代的生活背景，不暗示购房由战争事件直接造成。",
+    "source": "SZD 生平年表 · SZDBIO.84—.86",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.84"
+  },
+  {
+    "id": "leave1940",
+    "period": "1940 · 离开欧洲",
+    "title": "巴黎演讲，然后从利物浦启航",
+    "route": "PARIS → LIVERPOOL → NEW YORK",
+    "places": [
+      "paris",
+      "liverpool",
+      "newyork"
+    ],
+    "path": "M446 95 Q348 74 265 119",
+    "type": "displacement",
+    "text": "1940 年 4 月，茨威格在巴黎进行研究并演讲；6 月底至 7 月初，他和 Lotte 从利物浦乘 Scythia 号前往纽约，离开欧洲。地图把巴黎活动和跨洋离开串成一段旅程，航线仅作示意。",
+    "source": "SZD 生平年表 · SZDBIO.89—.92",
+    "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.89"
+  }
+]
     </script>
 
     <section class="interlude" aria-labelledby="interlude-title">
@@ -160,8 +567,8 @@
     </section>
 
     <section class="method section-wrap" id="method" aria-labelledby="method-title">
-      <div class="method-copy"><p class="eyebrow dark">这是一张什么地图</p><h2 id="method-title">地图承载地点，<br><em>记忆连接它们。</em></h2><p>本原型把生平年表、地图坐标和回忆录中的自我叙述并置，让旅行、会友与流亡都回到具体地理。点选居住城市或旅行事件，可以查看它的叙事与年表来源。旅行路线是示意连线；地图点位按照来源精度分为城市和区域锚点。</p><p>建筑图景为原创氛围插画，用于提示城市空间的视觉气息。它们不是历史照片，也不代表茨威格住所的精确复原。正式研究版将补入可核对的档案影像、版本页码和数据许可信息。</p><a class="text-link" href="#sources">查看史料与参考入口 <span>↗</span></a></div>
-      <div class="method-card"><div class="method-card-top"><span>READING KEY</span><span>DH / 01</span></div><div class="key-row"><span class="key-icon fact">●</span><div><strong>史实</strong><small>城市、年月与生平节点，需由年表或传记来源支持。</small></div></div><div class="key-row"><span class="key-icon voice">“</span><div><strong>回忆</strong><small>茨威格对旧欧洲的自我叙述，带有事后记忆的视角。</small></div></div><div class="key-row"><span class="key-icon art">✳</span><div><strong>氛围示意</strong><small>页面插画用于引导观看，不作为历史图像证据。</small></div></div><div class="method-card-bottom"><span>PLACE / MEMORY / EXILE</span><span>VERSION 0.1</span></div></div>
+      <div class="method-copy"><p class="eyebrow dark">这是一张什么地图</p><h2 id="method-title">旅行穿过地图，<br><em>时代改变方向。</em></h2><p>本原型把生平年表、地图坐标和回忆录中的自我叙述并置，让旅行、会友与流亡都回到具体地理。点选居住城市或旅行事件，可以查看它的叙事与年表来源。旅行路线是示意连线；地图点位按照来源精度分为城市和区域锚点。</p><p>建筑图景为原创氛围插画，用于提示城市空间的视觉气息。它们不是历史照片，也不代表茨威格住所的精确复原。正式研究版将补入可核对的档案影像、版本页码和数据许可信息。</p><a class="text-link" href="#sources">查看史料与参考入口 <span>↗</span></a></div>
+      <div class="method-card"><div class="method-card-top"><span>READING KEY</span><span>DH / 01</span></div><div class="key-row"><span class="key-icon fact">●</span><div><strong>史实</strong><small>城市、年月与生平节点，需由年表或传记来源支持。</small></div></div><div class="key-row"><span class="key-icon voice">“</span><div><strong>回忆</strong><small>茨威格对旧欧洲的自我叙述，带有事后记忆的视角。</small></div></div><div class="key-row"><span class="key-icon art">✳</span><div><strong>氛围示意</strong><small>页面插画用于引导观看，不作为历史图像证据。</small></div></div><div class="method-card-bottom"><span>TRAVEL / CONTACT / WAR / EXILE</span><span>VERSION 0.3</span></div></div>
     </section>
 
     <section class="sources" id="sources" aria-labelledby="sources-title"><div class="sources-inner"><div><p class="eyebrow">TRACES & REFERENCES</p><h2 id="sources-title">从这里继续查证</h2><p class="sources-intro">本初版使用机构项目页作为数据与生平线索入口。正式提交前，将逐条补齐地点事件与原始记录的对应关系。</p></div><div class="source-links">
@@ -174,7 +581,8 @@
       <a href="https://stefan-zweig-zentrum.at/" target="_blank" rel="noreferrer"><span class="source-no">07</span><span><strong>萨尔茨堡茨威格中心</strong><small>人物、作品与纪念地研究入口</small></span><b>↗</b></a>
     </div><p class="source-caveat">注：数据集总量与通信记录规模暂不用于本图志的统计结论。地图坐标为城市级位置；生平日期采用阶段性标记，后续须以年表及传记文献逐条校订。</p></div></section>
   </main>
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">Z.</span><span>茨威格旅行与流亡图志</span></a><span>一份开放中的数字人文课程原型</span><span>2026 · V 0.2</span></footer>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">Z.</span><span>茨威格旅行与流亡图志</span></a><span>一份开放中的数字人文课程原型</span><span>2026 · V 0.3</span></footer>
   <script src="app.js"></script>
+  <script type="module" src="scene3d.js"></script>
 </body>
 </html>

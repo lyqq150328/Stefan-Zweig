@@ -5,25 +5,31 @@ const cities={
   bath:{name:'巴斯',period:'1939 — 1940',number:'STATION 04 / 04',kicker:'英格兰的最后居所',text:'茨威格和妻子洛特在 1939 年迁居巴斯。乔治亚式街道与新古典主义建筑带来一种安静的英格兰日常，但战争阴影仍在逼近。1940 年离开英国后，他继续辗转海外；巴斯因此成为这条欧洲居住路线的终点，而不是流亡旅程的终点。',source:'资料线索：SZD 生平年表；《昨日的世界》｜具体迁居月份待核',scene:`<svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bsky" x2="0" y2="1"><stop stop-color="#bfccc5"/><stop offset="1" stop-color="#eee4d0"/></linearGradient></defs><path fill="url(#bsky)" d="M0 0h900v430H0z"/><circle cx="728" cy="86" r="33" fill="#ede1c5" opacity=".7"/><path fill="#b4beb5" d="M0 277q220-42 451-5t449-9v167H0z"/><path fill="#d8c8ae" d="M0 209q83-66 179-42 67 18 102 90 64-92 160-92 95 0 157 102 58-91 148-94 85-2 154 76v181H0z"/><path fill="#b69e81" d="M0 213q83-66 179-42 67 18 102 90 64-92 160-92 95 0 157 102 58-91 148-94 85-2 154 76v31q-71-71-150-70-89 2-148 105-66-116-161-117-98-1-165 99-30-80-96-99-89-26-180 38z"/><g fill="#efe5d2"><path d="M0 263q77-56 153-40v167H0zm163-24q70 19 105 87v64H163zm135 39q63-87 143-89v161H298zm153-89q91 0 150 96v65H451zm165 99q60-86 139-89v151H616zm148-39q75-2 136 60v41H764z"/></g><g fill="#8c7861"><path d="M20 291h38v48H20zm85-35h38v48h-38zm84 32h39v48h-39zm119 31h43v48h-43zm102-75h40v48h-40zm95 33h41v48h-41zm119 27h42v48h-42zm105-50h42v48h-42zm103 54h41v48h-41z"/></g><path fill="#817b68" d="M0 371q200-17 390 7t510-2v54H0z"/><path d="M0 395h900" stroke="#eee5d4" stroke-width="3"/><text x="38" y="55" fill="#36443e" font-size="11" letter-spacing="3" font-family="monospace">BATH · GEORGIAN STONE</text><text x="38" y="390" fill="#faf2e5" font-size="10" letter-spacing="2" font-family="monospace">AN ATMOSPHERIC ILLUSTRATION · NOT AN ARCHIVAL PHOTOGRAPH</text></svg>`}
 };
 const tabs=[...document.querySelectorAll('.city-tab')], markers=[...document.querySelectorAll('.map-city')];
-function selectCity(id){const c=cities[id];if(!c)return;tabs.forEach(b=>{const active=b.dataset.city===id;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});markers.forEach(m=>m.classList.toggle('selected',m.dataset.city===id));document.querySelector('#feature-period').textContent=c.period;document.querySelector('#feature-number').textContent=c.number;document.querySelector('#feature-kicker').textContent=c.kicker;document.querySelector('#feature-title').textContent=c.name;document.querySelector('#feature-text').textContent=c.text;document.querySelector('#feature-source').textContent=c.source;document.querySelector('#scene').innerHTML=c.scene}
+function selectCity(id,syncScene=true){const c=cities[id];if(!c)return;tabs.forEach(b=>{const active=b.dataset.city===id;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});markers.forEach(m=>m.classList.toggle('selected',m.dataset.city===id));document.querySelector('#feature-period').textContent=c.period;document.querySelector('#feature-number').textContent=c.number;document.querySelector('#feature-kicker').textContent=c.kicker;document.querySelector('#feature-title').textContent=c.name;document.querySelector('#feature-text').textContent=c.text;document.querySelector('#feature-source').textContent=c.source;document.querySelector('#scene').innerHTML=c.scene;if(syncScene)document.querySelector(`.scene-button[data-scene="${id}"]`)?.click()}
 tabs.forEach(b=>b.addEventListener('click',()=>selectCity(b.dataset.city)));
 markers.forEach(m=>{m.addEventListener('click',()=>{selectCity(m.dataset.city);document.querySelector('#journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}})});
-selectCity('vienna');
+selectCity('vienna',false);
+window.addEventListener('city-3d-selected',event=>selectCity(event.detail,false));
 
 const travelData=JSON.parse(document.querySelector('#travel-data').textContent);
 const groups={
   studies:['berlin','paris1902','britain1906','asia1908','rolland1911','americas1911'],
   encounters:['zurich1917','italy1921','paris1922','germany1925','russia1928','london1933'],
-  exile:['america1935','southamerica1936','last-austria1937','northamerica1938','paris1940']
+  exile:['america1935','southamerica1936','last-austria1937','northamerica1938','paris1940'],
+  history:['contact-verhaeren','war1914','war1915','war1918','contact-rolland','move1934','annexation1938','broadcast1939','war1939','leave1940']
 };
 const tripTabs=[...document.querySelectorAll('.trip-tab')];
 const placePoints=[...document.querySelectorAll('.travel-point')];
-let activeGroup='studies';
+let activeGroup='studies',playTimer=null;
 function showTrip(id){
   const trip=travelData.find(t=>t.id===id);if(!trip)return;
   document.querySelectorAll('.trip-event').forEach(b=>{const on=b.dataset.event===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
-  document.querySelector('#journey-count').textContent=String(groups[activeGroup].indexOf(id)+1).padStart(2,'0')+' / '+String(groups[activeGroup].length).padStart(2,'0');
+  const index=Math.max(0,groups[activeGroup].indexOf(id));
+  document.querySelector('#journey-count').textContent=String(index+1).padStart(2,'0')+' / '+String(groups[activeGroup].length).padStart(2,'0');
+  const slider=document.querySelector('#event-slider');slider.max=String(groups[activeGroup].length-1);slider.value=String(index);
+  document.querySelector('#event-year').textContent=trip.period.match(/\d{4}/)?.[0]||'—';
   const route=document.querySelector('#active-route');route.setAttribute('d',trip.path||'');route.classList.toggle('visible',Boolean(trip.path));
+  route.classList.remove('contact','war','displacement');if(trip.type)route.classList.add(trip.type);
   placePoints.forEach(p=>p.classList.toggle('active',trip.places.includes(p.dataset.place)));
   const detail=document.querySelector('#trip-detail');detail.replaceChildren();
   const meta=document.createElement('p');meta.className='trip-detail-meta';meta.textContent=trip.period+'  /  '+trip.route;
@@ -38,7 +44,7 @@ function setTripGroup(id,eventId=null){
   const list=document.querySelector('#trip-events');list.replaceChildren();
   groups[id].forEach((eventId,index)=>{
     const trip=travelData.find(t=>t.id===eventId);if(!trip)return;
-    const button=document.createElement('button');button.type='button';button.className='trip-event';button.dataset.event=trip.id;button.setAttribute('aria-pressed','false');
+    const button=document.createElement('button');button.type='button';button.className='trip-event';button.dataset.event=trip.id;button.dataset.type=trip.type||'travel';button.setAttribute('aria-pressed','false');
     const num=document.createElement('span');num.className='trip-event-no';num.textContent=String(index+1).padStart(2,'0');
     const title=document.createElement('span');title.className='trip-event-title';title.textContent=trip.title;
     const date=document.createElement('span');date.className='trip-event-date';date.textContent=trip.period.split('·')[0].trim();
@@ -47,6 +53,15 @@ function setTripGroup(id,eventId=null){
   showTrip(groups[id].includes(eventId)?eventId:groups[id][0]);
 }
 tripTabs.forEach(b=>b.addEventListener('click',()=>setTripGroup(b.dataset.trip)));
+const slider=document.querySelector('#event-slider');
+slider.addEventListener('input',()=>showTrip(groups[activeGroup][Number(slider.value)]));
+const playButton=document.querySelector('#event-play');
+playButton.addEventListener('click',()=>{
+  if(playTimer){clearInterval(playTimer);playTimer=null;playButton.textContent='▶ 播放时间层';playButton.setAttribute('aria-pressed','false');return}
+  playButton.textContent='Ⅱ 暂停时间层';playButton.setAttribute('aria-pressed','true');
+  playTimer=setInterval(()=>{const items=groups[activeGroup],next=(items.indexOf(document.querySelector('.trip-event.active')?.dataset.event)+1)%items.length;showTrip(items[next])},2100);
+});
+tripTabs.forEach(b=>b.addEventListener('click',()=>{if(playTimer){clearInterval(playTimer);playTimer=null;playButton.textContent='▶ 播放时间层';playButton.setAttribute('aria-pressed','false')}}));
 placePoints.forEach(p=>{
   p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','地图地点：'+p.dataset.place);
   const locate=()=>{
