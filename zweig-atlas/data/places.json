@@ -1,0 +1,54 @@
+[
+  {
+    "id": "vienna",
+    "name_zh": "维也纳",
+    "name_local": "Wien",
+    "latitude": 48.2082,
+    "longitude": 16.3738,
+    "coordinate_precision": "city-centre reference point; not a personal address",
+    "life_period_display": "1881–1919",
+    "date_status": "broad biographical phase; review against SZD Lebenskalender before final publication",
+    "relation": "birthplace and formative home",
+    "sources": ["SZD-Lebenskalender", "Die Welt von Gestern (1942)"],
+    "verification_note": "Do not interpret the period as uninterrupted residence; specific moves and travel are omitted in this prototype."
+  },
+  {
+    "id": "salzburg",
+    "name_zh": "萨尔茨堡",
+    "name_local": "Salzburg",
+    "latitude": 47.8095,
+    "longitude": 13.0550,
+    "coordinate_precision": "city-centre reference point; not a personal address",
+    "life_period_display": "1919–1934",
+    "date_status": "broad biographical phase; exact move-out event to be checked in SZD Lebenskalender and biography",
+    "relation": "residence and writing period",
+    "sources": ["SZD-Lebenskalender", "Stefan Zweig Centre Salzburg"],
+    "verification_note": "A city-level marker does not identify Paschinger Schlössl or another exact residence."
+  },
+  {
+    "id": "london",
+    "name_zh": "伦敦",
+    "name_local": "London",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "coordinate_precision": "city-centre reference point; not a personal address",
+    "life_period_display": "1934–1939",
+    "date_status": "broad exile phase; residence overlap and exact dates need source-level review",
+    "relation": "first major British exile stage",
+    "sources": ["SZD-Lebenskalender", "Die Welt von Gestern (1942)"],
+    "verification_note": "The 1934–1939 range is an editorial chapter range, not a claim of continuous residence in London."
+  },
+  {
+    "id": "bath",
+    "name_zh": "巴斯",
+    "name_local": "Bath",
+    "latitude": 51.3811,
+    "longitude": -2.3590,
+    "coordinate_precision": "city-centre reference point; not a personal address",
+    "life_period_display": "1939–1940",
+    "date_status": "broad biographical phase; exact move and departure dates need source-level review",
+    "relation": "last European residence in this four-city prototype",
+    "sources": ["SZD-Lebenskalender", "Die Welt von Gestern (1942)"],
+    "verification_note": "Bath is the end of this European residence route, not the end of Zweig's exile."
+  }
+]

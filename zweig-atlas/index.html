@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一份关于茨威格、流亡、记忆与欧洲地理的数字人文叙事实验。">
+  <meta name="page-type" content="editorial">
+  <title>昨日世界的地图｜茨威格欧洲流亡图志</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#journey">跳转到旅程</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="昨日世界的地图首页"><span class="brand-mark">Z.</span><span>茨威格欧洲流亡图志</span></a>
+    <nav aria-label="主导航"><a href="#journey">旅程</a><a href="#method">关于本图志</a><a href="#sources">史料来源</a></nav>
+    <span class="edition">数字人文原型 <i>01 / 04</i></span>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> 1881 — 1940 &nbsp; / &nbsp; 欧洲</p>
+        <h1 id="hero-title">昨日世界<br><em>的地图</em></h1>
+        <p class="dek">一张沿着茨威格的生活与流亡展开的欧洲地图。它从维也纳出发，穿过萨尔茨堡，抵达伦敦与巴斯，追问故乡如何变成记忆。</p>
+        <a class="hero-link" href="#journey">循着路线继续 <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="欧洲地图上的茨威格流亡路线示意图" role="img">
+        <div class="map-heading"><span>THE WORLD OF YESTERDAY</span><span>01—04 · EUROPE</span></div>
+        <svg class="europe-map" viewBox="0 0 700 510" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#d4d1c4" stroke-opacity=".36" stroke-width=".7"/></pattern>
+            <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <rect width="700" height="510" fill="#dce3de"/><rect width="700" height="510" fill="url(#grid)"/>
+          <path class="land" d="M0 0h350l-12 27 18 18-25 18 13 28-21 16 18 23-24 17 17 32-29 17 4 25-29 9-6 31-27 16-18 31-31 20-12 35-37 21-21 26-43 12-10 39-41 20-31 34-30 0V0Zm350 0h350v510H570l-4-38-23-20 13-27-20-14 5-23-21-21-2-33-20-12-2-30-24-7-15-25-31-2-8-20-35-2-15-25-26 1-10-21-29-1-15-29-26-3-7-30-24-7Z"/>
+          <path class="land" d="M401 250l22 8 13 25-6 27-16 7-11-18-14-10 2-21Zm-42 68 18 7 13 23-6 22-18-1-14-20 1-20Zm88-128 20 8 4 22-17 16-12-12 1-21ZM506 317l18 17-4 23-14 4-11-20Z"/>
+          <path class="coastline" d="M337 27l-21 20 16 29-23 20 18 27-21 16 15 33-25 18 5 28-28 9-6 31-29 17-18 32-32 20-12 35-35 21-22 27-40 10-12 40-39 20M371 22l-11 28 26 19 2 31 24 17 4 29 23 12 3 31 26 10 2 28 25 8 6 31 21 16-2 26 23 19 3 28"/>
+          <path class="route-glow" d="M474 284Q442 255 404 274T326 300Q390 286 474 284T490 277"/>
+          <path class="route" d="M474 284Q442 255 404 274T326 300Q390 286 474 284T490 277"/>
+          <g class="map-city" data-city="vienna" tabindex="0" role="button" aria-label="查看维也纳：起点"><circle cx="474" cy="284" r="13"/><circle class="core" cx="474" cy="284" r="3.5"/><text x="489" y="278">WIEN</text></g>
+          <g class="map-city" data-city="salzburg" tabindex="0" role="button" aria-label="查看萨尔茨堡"><circle cx="404" cy="274" r="13"/><circle class="core" cx="404" cy="274" r="3.5"/><text x="345" y="265">SALZBURG</text></g>
+          <g class="map-city" data-city="london" tabindex="0" role="button" aria-label="查看伦敦"><circle cx="326" cy="300" r="13"/><circle class="core" cx="326" cy="300" r="3.5"/><text x="287" y="326">LONDON</text></g>
+          <g class="map-city" data-city="bath" tabindex="0" role="button" aria-label="查看巴斯"><circle cx="319" cy="306" r="11"/><circle class="core" cx="319" cy="306" r="3"/><text x="267" y="349">BATH</text></g>
+          <text class="sea-label" x="434" y="385">ADRIATIC SEA</text><text class="sea-label" x="261" y="247">NORTH SEA</text>
+          <text class="map-note" x="22" y="476">示意地图 · 路线连接居住阶段，不代表全部旅行</text>
+          <g class="compass" transform="translate(648 60)"><path d="M0 21 7 0l7 21-7-4Z"/><text x="4" y="36">N</text></g>
+        </svg>
+        <div class="map-footer"><span>48°12′N&nbsp; 16°22′E</span><span>LAND BECOMES MEMORY</span><span>EUROPE · 4 PLACES</span></div>
+      </div>
+      <div class="hero-index">A CARTOGRAPHY OF EXILE <span>EST. 1881</span></div>
+    </section>
+
+    <section class="journey section-wrap" id="journey" aria-labelledby="journey-title">
+      <div class="section-head"><div><p class="eyebrow dark">四座城市 / 四段人生</p><h2 id="journey-title">故乡不是一个点</h2></div><p class="section-intro">在《昨日的世界》中，地图上的移动始终伴随着另一种移动：一个人如何失去熟悉的语言、街道与归属。</p></div>
+      <div class="atlas-layout">
+        <aside class="city-list" aria-label="选择城市">
+          <button class="city-tab active" data-city="vienna" aria-pressed="true"><span class="city-no">01</span><span><strong>维也纳</strong><small>1881 — 1919 · 起点与归属</small></span><span class="arrow">↗</span></button>
+          <button class="city-tab" data-city="salzburg" aria-pressed="false"><span class="city-no">02</span><span><strong>萨尔茨堡</strong><small>1919 — 1934 · 写作与安居</small></span><span class="arrow">↗</span></button>
+          <button class="city-tab" data-city="london" aria-pressed="false"><span class="city-no">03</span><span><strong>伦敦</strong><small>1934 — 1939 · 流亡的第一站</small></span><span class="arrow">↗</span></button>
+          <button class="city-tab" data-city="bath" aria-pressed="false"><span class="city-no">04</span><span><strong>巴斯</strong><small>1939 — 1940 · 英格兰的最后居所</small></span><span class="arrow">↗</span></button>
+          <div class="route-note"><span class="route-swatch"></span><p>实线连接的是生平中的居住阶段。它不覆盖茨威格的全部旅行，也不把流亡简化成一条直线。</p></div>
+        </aside>
+        <article class="city-feature" aria-live="polite" aria-atomic="true">
+          <div class="scene" id="scene" aria-hidden="true"></div>
+          <div class="feature-meta"><span id="feature-period">1881 — 1919</span><span id="feature-number">STATION 01 / 04</span></div>
+          <div class="feature-copy"><p class="eyebrow dark" id="feature-kicker">起点与归属</p><h3 id="feature-title">维也纳</h3><p id="feature-text">1881 年，茨威格出生于维也纳一个犹太资产阶级家庭。青年时代的城市属于哈布斯堡帝国的文化中心：多种语言、剧院、咖啡馆与出版生活交叠其间。后来写下的“昨日世界”，正回望着这个已经消失的欧洲。</p><p class="feature-source" id="feature-source">资料线索：SZD 生平年表；《昨日的世界》</p></div>
+        </article>
+      </div>
+      <div class="journey-footer"><span>01 — 04</span><span>由一生经过的地点，重新阅读一部回忆录</span><a href="#method">阅读方法说明 <b>↓</b></a></div>
+    </section>
+
+    <section class="interlude" aria-labelledby="interlude-title">
+      <div class="interlude-mark">“</div>
+      <p class="eyebrow">MEMORY IS A PLACE</p>
+      <h2 id="interlude-title">一个人可以离开一座城，<br>却要用一生告别一个世界。</h2>
+      <p class="interlude-note">这是作品的叙事概括，不是茨威格原文引语。</p>
+      <div class="interlude-rule"></div><span class="interlude-caption">从《昨日的世界》出发的阅读线索</span>
+    </section>
+
+    <section class="method section-wrap" id="method" aria-labelledby="method-title">
+      <div class="method-copy"><p class="eyebrow dark">这是一张什么地图</p><h2 id="method-title">地图承载地点，<br><em>记忆连接它们。</em></h2><p>本原型把生平年表、地图坐标和回忆录中的自我叙述并置，让流亡变得可见，也让叙述与地理之间的距离浮现出来。点选城市可以切换地点故事；路线仅呈现四座城市的居住阶段，不声称还原所有旅途。</p><p>建筑图景为原创氛围插画，用于提示城市空间的视觉气息。它们不是历史照片，也不代表茨威格住所的精确复原。正式研究版将补入可核对的档案影像、版本页码和数据许可信息。</p><a class="text-link" href="#sources">查看史料与参考入口 <span>↗</span></a></div>
+      <div class="method-card"><div class="method-card-top"><span>READING KEY</span><span>DH / 01</span></div><div class="key-row"><span class="key-icon fact">●</span><div><strong>史实</strong><small>城市、年月与生平节点，需由年表或传记来源支持。</small></div></div><div class="key-row"><span class="key-icon voice">“</span><div><strong>回忆</strong><small>茨威格对旧欧洲的自我叙述，带有事后记忆的视角。</small></div></div><div class="key-row"><span class="key-icon art">✳</span><div><strong>氛围示意</strong><small>页面插画用于引导观看，不作为历史图像证据。</small></div></div><div class="method-card-bottom"><span>PLACE / MEMORY / EXILE</span><span>VERSION 0.1</span></div></div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title"><div class="sources-inner"><div><p class="eyebrow">TRACES & REFERENCES</p><h2 id="sources-title">从这里继续查证</h2><p class="sources-intro">本初版使用机构项目页作为数据与生平线索入口。正式提交前，将逐条补齐地点事件与原始记录的对应关系。</p></div><div class="source-links">
+      <a href="https://chpollin.github.io/SZD/lebenskalender/" target="_blank" rel="noreferrer"><span class="source-no">01</span><span><strong>Stefan Zweig Digital · 生平年表</strong><small>查看生平节点与数字档案线索</small></span><b>↗</b></a>
+      <a href="https://chpollin.github.io/SZD/project/" target="_blank" rel="noreferrer"><span class="source-no">02</span><span><strong>SZD · 项目与数据说明</strong><small>了解遗产重建、IIIF 与研究数据结构</small></span><b>↗</b></a>
+      <a href="https://github.com/chpollin/SZD" target="_blank" rel="noreferrer"><span class="source-no">03</span><span><strong>SZD · 开源代码仓库</strong><small>查看项目代码及数据模型</small></span><b>↗</b></a>
+      <a href="https://zenodo.org/records/17421555" target="_blank" rel="noreferrer"><span class="source-no">04</span><span><strong>SZD · Zenodo 数据记录</strong><small>用户提供的完整档案入口；下载与再利用前需复核许可</small></span><b>↗</b></a>
+      <a href="https://www.fredonia.edu/news/articles/english-students-create-stefan-zweig-digital-humanities-projects" target="_blank" rel="noreferrer"><span class="source-no">05</span><span><strong>Fredonia · 学生数字人文项目</strong><small>地图路线与虚拟展览的呈现参考</small></span><b>↗</b></a>
+      <a href="https://stefan-zweig-zentrum.at/" target="_blank" rel="noreferrer"><span class="source-no">06</span><span><strong>萨尔茨堡茨威格中心</strong><small>人物、作品与纪念地研究入口</small></span><b>↗</b></a>
+    </div><p class="source-caveat">注：数据集总量与通信记录规模暂不用于本图志的统计结论。地图坐标为城市级位置；生平日期采用阶段性标记，后续须以年表及传记文献逐条校订。</p></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">Z.</span><span>茨威格欧洲流亡图志</span></a><span>一份开放中的数字人文课程原型</span><span>2026 · V 0.1</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
