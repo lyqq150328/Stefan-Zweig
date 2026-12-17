@@ -8,3 +8,7 @@ FREDONIA,Fredonia student digital humanities projects,State University of New Yo
 SZ-CENTRE,Stefan Zweig Centre Salzburg,Stefan Zweig Centre Salzburg,https://stefan-zweig-zentrum.at/,Institutional research context,Consult for local biography and place details
 NATURAL-EARTH,World land GeoJSON 1:110m,Natural Earth,https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson,Base geography for world map,Public domain data; simplified to project SVG
 MEMOIR,Die Welt von Gestern: Erinnerungen eines Europäers,Stefan Zweig,Print edition first published 1942,First-person memoir context,Edition and page references to add when passages are analyzed
+ZW-DE,Die Welt von Gestern,Stefan Zweig,,"PDF pp. 5–6, 48–49, 56, 120–124, 138–140, 192–194, 297–298, 348–349, 357, 401, 444–445","Personal reading copy, 461 pages"
+ZW-CN,昨日的世界,徐友敬译,,Chapter references and Gorky passage,Personal reading copy
+CASA,Casa Stefan Zweig,Casa Stefan Zweig,https://casastefanzweig.org/,Petrópolis,Institutional link
+DECL,Declaração,Stefan Zweig,"https://commons.wikimedia.org/wiki/File:%C3%9Altima_vers%C3%A3o_da_Declara%C3%A7%C3%A3o_de_agradecimento_ao_Brasil,_que_Zweig_deixou_em_cima_da_c%C3%B4moda_antes_de_se_suicidar.jpg",Manuscript facsimile,1942-02-22

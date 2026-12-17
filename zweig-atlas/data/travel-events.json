@@ -1,5 +1,5 @@
 {
-  "data_version": "0.4",
+  "data_version": "0.5",
   "source": {
     "title": "Biographie / SZDBIO TEI",
     "author": "Oliver Matuschek",
@@ -161,14 +161,14 @@
     {
       "id": "russia1928",
       "period": "1928 · 苏联",
-      "title": "托尔斯泰诞辰百年纪念之行",
-      "route": "RUSSIA · 7—20 SEPTEMBER",
+      "title": "在莫斯科初见高尔基",
+      "route": "MOSKAU · SEPTEMBER 1928",
       "places": [
-        "russia"
+        "moscow"
       ],
       "path": "",
-      "text": "1928 年 9 月，茨威格赴苏联参加列夫·托尔斯泰诞辰一百周年纪念活动，并把旅途印象记入笔记。SZD 年表此条没有给出更细的城市路线。",
-      "source": "SZD 生平年表 · SZDBIO.53",
+      "text": "1928 年 9 月，茨威格赴苏联参加托尔斯泰诞辰百年纪念活动。年表记录此次旅行，回忆录明确把与高尔基的初次会面放在莫斯科。具体会面日未定。",
+      "source": "SZD · SZDBIO.53 ／ 自传德文 PDF 第 348 页",
       "url": "https://chpollin.github.io/SZD/lebenskalender/SZDBIO.xml#SZDBIO.53"
     },
     {
@@ -251,7 +251,7 @@
     },
     {
       "id": "paris1940",
-      "period": "1940 · 最后一次返欧",
+      "period": "1940 · 离欧前夕",
       "title": "在巴黎的研究与演讲",
       "route": "PARIS · APRIL 1940",
       "places": [

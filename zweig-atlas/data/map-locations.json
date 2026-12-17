@@ -267,15 +267,15 @@
       "note": "City-centre reference point; not a personal address."
     },
     {
-      "id": "russia",
-      "name_zh": "俄国／苏联（国家级锚点）",
+      "id": "moscow",
+      "name_zh": "莫斯科",
       "country_or_region": "Russia",
-      "latitude": 55.75,
-      "longitude": 37.62,
+      "latitude": 55.7558,
+      "longitude": 37.6173,
       "map_x": 544.1,
       "map_y": 78.7,
-      "location_precision": "country-region-anchor",
-      "note": "Map anchor only; not evidence of an exact stop unless the linked biographical entry explicitly gives this city."
+      "location_precision": "city",
+      "note": "Die Welt von Gestern, supplied PDF p. 348. First meeting with Gorky, exact day unspecified."
     },
     {
       "id": "galicia",

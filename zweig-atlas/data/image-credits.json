@@ -90,6 +90,160 @@
       "height": 2802,
       "downloaded_mime": "image/jpeg",
       "bytes": 430497
+    },
+    {
+      "file": "alps.webp",
+      "commons_title": "File:View from Richterhöhe Mönchsberg Salzburg 2023-09-27 02.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:View_from_Richterh%C3%B6he_M%C3%B6nchsberg_Salzburg_2023-09-27_02.jpg",
+      "author": "Leonhard Lenz",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "description": "View from the Richterhöhe on the Mönchsberg mountain in Salzburg.",
+      "width": 1280,
+      "height": 854
+    },
+    {
+      "file": "bombay.webp",
+      "commons_title": "File:Victoria Terminus, Bombay (c. 1900).jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Victoria_Terminus,_Bombay_(c._1900).jpg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "Hand captioned \"Bombay G.I.P Ry Station\" This is one of a selection of lantern slides dating I estimate to c. 1900.  The set appears to be a personal collection, with items connected to Northern Ireland, missionary work, the YMCA, and India",
+      "width": 1000,
+      "height": 792
+    },
+    {
+      "file": "casa.webp",
+      "commons_title": "File:Casa Stefan Zweig in Petropolis.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Casa_Stefan_Zweig_in_Petropolis.jpg",
+      "author": "Andreas Maislinger",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "description": "Ehemaliges Wohnhaus von Stefan Zweig in Petropolis",
+      "width": 1280,
+      "height": 857
+    },
+    {
+      "file": "declaration.webp",
+      "commons_title": "File:Última versão da Declaração de agradecimento ao Brasil, que Zweig deixou em cima da cômoda antes de se suicidar.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:%C3%9Altima_vers%C3%A3o_da_Declara%C3%A7%C3%A3o_de_agradecimento_ao_Brasil,_que_Zweig_deixou_em_cima_da_c%C3%B4moda_antes_de_se_suicidar.jpg",
+      "author": "Stefan Zweig",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "Farewell letter Stefan Zweig left before his suicide",
+      "width": 500,
+      "height": 697
+    },
+    {
+      "file": "gorky.webp",
+      "commons_title": "File:Maxim Gorky November 1928.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Maxim_Gorky_November_1928.jpg",
+      "author": "Главархив Москвы",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Фотография М. Горького с дарственной надписью А. Макаренко. Главархив Москвы",
+      "width": 330,
+      "height": 472
+    },
+    {
+      "file": "opera.webp",
+      "commons_title": "File:Paris Oper um 1900.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Paris_Oper_um_1900.jpg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "The Opera House, Paris, France ca. 1890-1900",
+      "width": 1280,
+      "height": 935
+    },
+    {
+      "file": "paris.webp",
+      "commons_title": "File:Eiffel Tower, full-view looking toward the Trocadero, Exposition Universal, 1900, Paris, France.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower,_full-view_looking_toward_the_Trocadero,_Exposition_Universal,_1900,_Paris,_France.jpg",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "Eiffel Tower, full-view looking toward the Trocadero, Exposition Universal, 1900, Paris, France",
+      "width": 1280,
+      "height": 1810
+    },
+    {
+      "file": "quay.webp",
+      "commons_title": "File:6336 P.Z. Francis Joseph Quay, Vienna, Austria-Hungary, 1890s.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:6336_P.Z._Francis_Joseph_Quay,_Vienna,_Austria-Hungary,_1890s.jpg",
+      "author": "Detroit Publishing Co., under license from Photoglob Zürich",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "Quay Francis Joseph, Vienna, Austro-Hungary. 1 photomechanical print : photochrom, color.",
+      "width": 1280,
+      "height": 942
+    },
+    {
+      "file": "salzhill.webp",
+      "commons_title": "File:KapuzingerBergBayAusJ01.JPG",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:KapuzingerBergBayAusJ01.JPG",
+      "author": "Juplauris",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Ausblick auf die Stadt Salzburg von der 'Bayrischen Aussicht' auf dem Kapuzinerberg (Blickrichtung: Nordwest)",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "salzview.webp",
+      "commons_title": "File:Salzburg Altstadt 07.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salzburg_Altstadt_07.jpg",
+      "author": "Clemens Stockner",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Blick vom Kapuzinerberg auf die Festung Hohensalzburg und den Salzburger Dom This media shows the protected monument with ObjektID 60894 in Austria. ( Commons , de , Wikidata ) This media shows the protected monument with ObjektID 46853 in Austria. ( Commons , de , Wikidata )",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "file": "salzwide.webp",
+      "commons_title": "File:Salzburg Altstadt Panorama 20170409 02.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salzburg_Altstadt_Panorama_20170409_02.jpg",
+      "author": "Uoaei1",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "View from Mönchsberg to Hohensalzburg Fortress and the historic center of Salzburg , federal state of Salzburg, Austria",
+      "width": 1280,
+      "height": 589
+    },
+    {
+      "file": "ship.webp",
+      "commons_title": "File:New York and Porto Rico Steamship Co. - S.S. Coamo.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:New_York_and_Porto_Rico_Steamship_Co._-_S.S._Coamo.jpg",
+      "author": "The Albertype Co.",
+      "license": "Public domain",
+      "license_url": "",
+      "description": "Photomechanical print (postcard) : collotype Divided back",
+      "width": 960,
+      "height": 611
+    },
+    {
+      "file": "villa.webp",
+      "commons_title": "File:Paschinger Schlössl (2022).jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Paschinger_Schl%C3%B6ssl_(2022).jpg",
+      "author": "luckyprof",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "description": "Paschinger Schlössl (2022)",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "file": "villa2.webp",
+      "commons_title": "File:PaschingerSchlössl.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:PaschingerSchl%C3%B6ssl.jpg",
+      "author": "Anton-kurt",
+      "license": "CC BY-SA 3.0 at",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+      "description": "Paschinger Schlössl",
+      "width": 1280,
+      "height": 853
     }
   ]
 }
