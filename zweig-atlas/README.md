@@ -2,6 +2,14 @@
 
 一个以《昨日的世界》为阅读入口，把茨威格的四段欧洲居住经历与大学求学、远途旅行、会友讲学和流亡返欧并置的数字人文课程原型。
 
+## 0.7 版 · 来信与回声
+
+[在线查阅通信档案](https://lyqq150328.github.io/Stefan-Zweig/zweig-atlas/frontend/#letters) · [工程说明书 PDF](docs/工程说明.pdf) · [可编辑说明](docs/工程说明.md) · [研究数据](research/letters.json) · [待核与排除](research/review.json)
+
+在本目录执行 `python dev.py`。启动器读取唯一编目源 research/letters.json，重建 SQLite 和静态快照，然后分别在 8765、8766 端口运行前端与只读 API。可直接使用 Python 3.11+（带 SQLite JSON 函数），无第三方依赖。只想预览静态版本时用 `python serve.py`。
+
+本版有 43 条通信材料，涉及 1910 至 1937 年。40 条由研究文献定位，另有 3 条据萨尔茨堡单件目录，不能视作完整往来或 43 件原信手稿。应用的 CSS、JS、素材与静态数据现均放在 frontend/ 下。公开站点读导出快照，不运行 Python。
+
 ## 打开作品
 
 建议先在 PowerShell 进入本目录并运行 `python serve.py`，然后打开 `http://127.0.0.1:8765/`。该预览脚本会以浏览器需要的 MIME 类型提供 JavaScript 模块。照片、音频、地图、Three.js 0.169.0 和 OrbitControls 均随站点提供，使用随站点提供的 Inter 和系统中文字体。通过本地服务器可断网演示，外部档案链接需要联网。WebGL 2 不可用时请使用四城照片。
@@ -60,7 +68,7 @@
 
 从序幕进入罗兰的战时来信。六个阅读节点取材于回忆录，涵盖文章、通信、倡议和会面。网络选取 23 人，不以连线数量估算亲密程度。欧洲编年串联八个历史阶段。作品年表按版本或演出年份排列 46 项，支持跨年份检索。终章将 1942 年声明与自传叙述的 1939 年巴斯场景分开，末句中文为据德文自译。
 
-三段钢琴配乐均为当代编配，参见[声音、图像与字体署名](assets/exhibit/CREDITS.md)。
+三段钢琴配乐均为当代编配，参见[声音、图像与字体署名](frontend/assets/exhibit/CREDITS.md)。
 
 ## 0.5 版 · 历史演示记录
 
@@ -80,8 +88,8 @@
 
 ## 媒体、版本与许可
 
-- [20 幅影像的逐项署名及许可](data/image-credits.json)也可从页面「史料」展开查阅。网页使用经缩放、裁切和转码的 WebP 图片。要求相同方式共享的衍生图像分别沿用原许可。
+- [20 幅影像的逐项署名及许可](frontend/data/image-credits.json)也可从页面「史料」展开查阅。网页使用经缩放、裁切和转码的 WebP 图片。要求相同方式共享的衍生图像分别沿用原许可。
 - Stefan Zweig, “Brief einer Unbekannten”, in *Amok. Novellen einer Leidenschaft*, Leipzig: Insel-Verlag, 1922，正文第 209 页起，信首题辞核对自 [Project Gutenberg 57850](https://www.gutenberg.org/ebooks/57850)。回忆录引文定位为 1942 年版第一章首段句末，未逐页对勘初版影印本。译文为项目试译。
 - assets/reading-0.wav 与 reading-1.wav 为 [Piper de_DE-thorsten-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium) 合成的德语选读，模型卡标注语音数据集 CC0。页面默认静音；朗读与事件提示音独立控制。
-- Three.js r169 与 OrbitControls 的 MIT 许可见 [assets/LICENSE](assets/LICENSE)，后者已改用本地相对路径。
-- Inter 字体采用 [SIL OFL](assets/inter-OFL.txt)。版式依据 [StyleKit Masonry Flow](https://www.stylekit.top/api/design/masonry-flow/design.md?locale=zh)。检查结果见 [验收记录](验收记录.md)。
+- Three.js r169 与 OrbitControls 的 MIT 许可见 [assets/LICENSE](frontend/assets/LICENSE)，后者已改用本地相对路径。
+- Inter 字体采用 [SIL OFL](frontend/assets/inter-OFL.txt)。版式依据 [StyleKit Masonry Flow](https://www.stylekit.top/api/design/masonry-flow/design.md?locale=zh)。检查结果见 [验收记录](验收记录.md)。

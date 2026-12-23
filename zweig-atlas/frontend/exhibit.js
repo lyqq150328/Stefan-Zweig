@@ -46,7 +46,7 @@ const titles={vienna:'亲爱的奥古斯丁',freude:'欢乐颂',ocean:'自新大
 function update(){control.setAttribute('aria-pressed',enabled);label.textContent=enabled?'暂停 · '+titles[track]:'聆听配乐'}
 function play(){audio.play().catch(e=>{if(e.name!=='AbortError'){enabled=false;update();label.textContent='重试播放'}})}
 window.chooseScore=(key,arg)=>{
- const name=key==='farewell'||key==='travels'||(key==='era'&&+arg>=1933)?'ocean':key==='people'||key==='books'||(key==='era'&&+arg>=1914)?'freude':'vienna';
+ const name=key==='farewell'||key==='travels'||(key==='era'&&+arg>=1933)?'ocean':key==='people'||key==='letters'||key==='books'||(key==='era'&&+arg>=1914)?'freude':'vienna';
  if(name===track)return;
  track=name;audio.src='assets/exhibit/'+track+'.mp3';control.title=titles[track]+' · 当代采样钢琴编配';update();if(enabled)play();
 };

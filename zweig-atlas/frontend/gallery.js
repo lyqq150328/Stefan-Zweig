@@ -100,7 +100,7 @@ function turnPage(i,animate=false){
  }
 }
 $('#back-page').onclick=()=>turnPage(sheet-1,true);$('#next-page').onclick=()=>turnPage(sheet+1,true);
-const names={top:'序幕',era:'欧洲编年',people:'友人与书信',books:'作品年表',reading:'作品选读',scene3d:'四城光影',journey:'四座居所',travels:'旅行地图',archive:'图志',farewell:'终章',sources:'史料与来源',method:'阅读方法',folio:'图文选页'};
+const names={top:'序幕',era:'欧洲编年',people:'友人网络',letters:'通信档案',books:'作品年表',reading:'作品选读',scene3d:'四城光影',journey:'四座居所',travels:'旅行地图',archive:'图志',farewell:'终章',sources:'史料与来源',method:'阅读方法',folio:'图文选页'};
 let currentPanel='';
 history.scrollRestoration='manual';
 function routePanel(){
@@ -131,6 +131,7 @@ function routePanel(){
  if(key==='era')showEra(arg);
  if(key==='people')showPeople(arg);
  if(key==='books')showBooks(arg);
+ if(key==='letters')showLetters(arg);
  chooseScore(key,arg);
  if(key==='farewell')turnPage(arg==='3'?2:arg==='2'?1:0);
  if(key==='folio')$('#section-nav a').href='#archive';else $('#section-nav a').href='#top';

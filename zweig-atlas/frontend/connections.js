@@ -70,7 +70,7 @@
       <small class="zn-key">实线表示与茨威格的交往，虚线标出共同事件或引荐。年份取自所述片段，线条长短不表示亲疏。</small></div>
       <article class="zn-sheet"><div class="zn-meta">${person.field}　/　${person.year} 年前后　·　${escape(person.relation)}</div>
       <h3>${escape(person.name)}</h3><i>${escape(person.latin)}</i>
-      ${isRolland?'<h4>一战通信纪事　·　1914 — 1917</h4><div class="zn-letter">'+letter()+'</div>':''}
+      ${isRolland?'<a class="zn-peer" href="#letters">进入逐件通信档案<span>日期与出处 ↗</span></a><h4>一战通信纪事　·　1914 — 1917</h4><div class="zn-letter">'+letter()+'</div>':''}
       <p>${escape(person.story)}</p><small>${escape(person.source)}
       ${person.url.startsWith('https://')?` <a href="${escape(person.url)}" target="_blank" rel="noopener noreferrer">查阅档案 ↗</a>`:''}</small>
       ${peers.length?'<h4>循着这段交往</h4>'+peers.map(({person:p,label})=>`<a class="zn-peer" href="#people/${p.id}">${escape(p.name)}<span>${label} ↗</span></a>`).join(''):''}

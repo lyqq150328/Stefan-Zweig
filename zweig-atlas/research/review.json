@@ -1,0 +1,33 @@
+[
+  {
+    "id": "check-sam-b5",
+    "status": "direction_conflict",
+    "holding": "Literaturarchiv Salzburg",
+    "shelfmarks": ["SZ-SAM/B5.2", "SZ-SAM/B5.1", "SZ-SAM/B5.3"],
+    "locator": "SZDKOR.862；SZDKOR.rolland-romain.1 至 .3，依次为 o:szd.1269、o:szd.1268、o:szd.1270",
+    "finding": "总目称 1935 年罗兰致茨威格三件。分卷单件无日期，标题和 sent / received 标为反向，type 却为 toZweig。萨尔茨堡标为推定寄信地。不可排除与 B4.5 的重复描述。",
+    "action": "比对实物、信封、纸张尺寸及馆方修订记录。未确定前不计数、不把 1935 年下推到单件。",
+    "urls": [
+      "https://github.com/chpollin/SZD/blob/bafccc1a01c3154a92459eaf84e3f10c19e20b3b/data/Correspondence/SZDKOR.xml#L34517-L34571",
+      "https://github.com/chpollin/SZD/blob/bafccc1a01c3154a92459eaf84e3f10c19e20b3b/data/Correspondence/konvolute/szd.korrespondenzen.rolland-romain.xml"
+    ]
+  },
+  {
+    "id": "check-marbach-1915",
+    "status": "group_record",
+    "holding": "Deutsches Literaturarchiv Marbach · A:Arens, Hanns",
+    "locator": "DE-2498-HS00873419（目录记录标识）",
+    "finding": "1915 年日内瓦，罗兰致斯特凡·茨威格。两封，三叶，抄件，合并编目。",
+    "action": "以单件日期、起首语及页码和法文卷一对勘，不将合编号用作两封原信的实物档号。",
+    "urls": ["https://kalliope-verbund.info/DE-2498-HS00873419", "https://www.dla-marbach.de/find/opac/id/HS00873419"]
+  },
+  {
+    "id": "exclude-munich-1916",
+    "status": "different_recipient",
+    "holding": "Bayerische Staatsbibliothek",
+    "locator": "DE-611-HS-711705",
+    "finding": "1916-01-31，日内瓦。收件人是弗里德里克·玛丽亚·茨威格，并非斯特凡。",
+    "action": "只作第三人网络线索。",
+    "urls": ["https://kalliope-verbund.info/DE-611-HS-711705"]
+  }
+]
